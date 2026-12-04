@@ -1,0 +1,55 @@
+{
+ "best_sphere_at_808": {
+  "diameter_nm": 4.0,
+  "FOM_m2_per_g": 0.21529186643127374
+ },
+ "unconstrained_best_A1": {
+  "core_diameter_nm": 60.0,
+  "shell_nm": 4.0,
+  "FOM_m2_per_g": 15.76946730965235
+ },
+ "best_shell_A1": {
+  "core_diameter_nm": 90.0,
+  "shell_nm": 7.0,
+  "outer_diameter_nm": 104.0,
+  "FOM_m2_per_g": 10.361587353033496,
+  "abs_fraction": 0.6134630469981455,
+  "ext_resonance_nm": 805.0,
+  "sigma_abs_m2": 4.1450352923047984e-14
+ },
+ "shell_min_nm": 7.0,
+ "best_shell_A0": {
+  "core_diameter_nm": 90.0,
+  "shell_nm": 7.0,
+  "FOM_m2_per_g": 9.828765914040645
+ },
+ "best_shell_A2": {
+  "core_diameter_nm": 90.0,
+  "shell_nm": 7.0,
+  "FOM_m2_per_g": 8.808335461113266
+ },
+ "Hirsch_shell_110_10": {
+  "FOM_m2_per_g": 4.544013983031676,
+  "abs_fraction": 0.37591897839972577,
+  "ext_resonance_nm": 800.0,
+  "sigma_abs_m2": 3.976614414972068e-14
+ },
+ "gain_best_shell_vs_best_sphere": 48.12809478030681,
+ "single_particle_dT_K_optimum shell": 0.0010572161154818397,
+ "single_particle_dT_K_Hirsch shell": 0.0008114074883503721,
+ "heating_assumptions": {
+  "I_W_cm2": 1.0,
+  "tumour_radius_mm": 5.0,
+  "perfusion_1_s": 0.001,
+  "kappa": 0.5,
+  "mu_eff_1_cm": 2.0,
+  "mean_fluence_factor": 0.43233235838169365,
+  "target_dT_K": 6.0
+ },
+ "gold_dose_ug_per_g": {
+  "optimum shell": 7.177770302441073,
+  "Hirsch shell": 16.367267853153166,
+  "best Au sphere (4 nm)": 345.4524094271554,
+  "40 nm Au sphere": 1325.8885101752796
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "BH_reference_Qext": [
+  3.1054255314658756,
+  3.1054
+ ],
+ "coated_equals_homogeneous_max_diff": 0.0,
+ "rayleigh_Qabs": [
+  0.004553827526738913,
+  0.004552492177025375
+ ],
+ "large_sphere_Qext_x200": 2.055557855845207,
+ "Au_sphere_20nm_peak_nm": 524.0,
+ "Au_sphere_40nm_peak_nm": 527.0,
+ "Au_sphere_80nm_peak_nm": 549.0,
+ "Hirsch_shell_55_10_peak_nm": [
+  796.0,
+  820
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "batches": [
+  {
+   "name": "800 nm shells (DAG2471)",
+   "core_TEM": 119.7,
+   "shell_TEM": 16.499999999999993,
+   "lam_meas": 793,
+   "km_meas": 53086.204942147124,
+   "lam_model_TEM": 748.095241348786,
+   "km_model_TEM": 64273.61260875137,
+   "shell_optical": {
+    "0.0": 11.676489113649897,
+    "1.0": 11.900800113359855,
+    "2.0": 12.138891622234254
+   },
+   "km_model_optical_shell": 92945.8259732363,
+   "active_gold_fraction_from_km": 0.5711521134626667,
+   "gold_mass_ratio_optical_vs_TEM": 0.6719204929960139,
+   "core_and_shell_from_optics": {
+    "core": 139.58337253794323,
+    "shell": 17.574004726931747,
+    "core_err": 1.5868107617021385,
+    "shell_err": 0.6150971537562283,
+    "residuals": [
+     2.431420398352202e-08,
+     1.0407668537110373e-08
+    ]
+   }
+  },
+  {
+   "name": "660 nm shells (WTJ0542)",
+   "core_TEM": 78.0,
+   "shell_TEM": 19.5,
+   "lam_meas": 669,
+   "km_meas": 81016.88290164236,
+   "lam_model_TEM": 642.7620018865069,
+   "km_model_TEM": 70070.41954208423,
+   "shell_optical": {
+    "0.0": 12.779944216783838,
+    "1.0": 13.023756703014103,
+    "2.0": 13.237029717059364
+   },
+   "km_model_optical_shell": 109196.35647770233,
+   "active_gold_fraction_from_km": 0.7419376022695944,
+   "gold_mass_ratio_optical_vs_TEM": 0.5783665830451737,
+   "core_and_shell_from_optics": {
+    "core": 86.70963767907442,
+    "shell": 16.578556498860415,
+    "core_err": 1.654307331261404,
+    "shell_err": 0.6403753998908052,
+    "residuals": [
+     5.055274717354526e-09,
+     6.468321927441363e-09
+    ]
+   }
+  },
+  {
+   "name": "NHS shells (JMW2297)",
+   "core_TEM": 118.0,
+   "shell_TEM": 15.0,
+   "lam_meas": 816,
+   "km_meas": null,
+   "lam_model_TEM": 755.8387513767404,
+   "km_model_TEM": 74422.6342280296,
+   "shell_optical": {
+    "0.0": 10.105610773911003,
+    "1.0": 10.28703677273974,
+    "2.0": 10.468396266087419
+   },
+   "km_model_optical_shell": 112194.74151705047,
+   "gold_mass_ratio_optical_vs_TEM": 0.6367275870128148
+  }
+ ],
+ "sphere_control": {
+  "lam_model": 527.1487814533649,
+  "lam_meas": 526,
+  "km_model": 53911.39973668934,
+  "km_meas": 51168.55762208992
+ },
+ "patent_7371457_TEM_minus_optical_nm": [
+  6,
+  9,
+  5,
+  3
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "shell_opt": {
+  "ideal": 10.361587353033496,
+  "ensemble": 8.573142793308092,
+  "active_fraction": [
+   0.5711521134626667,
+   0.7419376022695944
+  ]
+ },
+ "shell_hirsch": {
+  "ideal": 4.544013983031676,
+  "ensemble": 4.18863141805359
+ },
+ "rods": {
+  "6": {
+   "dda_ideal": 7.537199797800823,
+   "dda_AR": 4.0,
+   "dda_ensemble_truncated_scan": 6.592567857243485,
+   "gans_ideal": 8.473394440875273,
+   "gans_AR": 5.260000000000002,
+   "gans_ensemble": 7.507614661841355,
+   "dda_ensemble_est": 6.6781255264391985
+  },
+  "8": {
+   "dda_ideal": 9.195509942245957,
+   "dda_AR": 3.8,
+   "dda_ensemble_truncated_scan": 7.6488236758605606,
+   "gans_ideal": 10.503897399914507,
+   "gans_AR": 5.220000000000002,
+   "gans_ensemble": 8.83790949818413,
+   "dda_ensemble_est": 7.7370409825103215
+  },
+  "10": {
+   "dda_ideal": 10.675605591773666,
+   "dda_AR": 3.8,
+   "dda_ensemble_truncated_scan": 8.469724307656644,
+   "gans_ideal": 12.170724185101442,
+   "gans_AR": 5.160000000000002,
+   "gans_ensemble": 9.782164582653346,
+   "dda_ensemble_est": 8.580469767449088
+  },
+  "12": {
+   "dda_ideal": 12.090016094337367,
+   "dda_AR": 3.8000000000000003,
+   "dda_ensemble_truncated_scan": 9.144628022084099,
+   "gans_ideal": 13.434644448838299,
+   "gans_AR": 5.120000000000002,
+   "gans_ensemble": 10.38402855507845,
+   "dda_ensemble_est": 9.344726079878729
+  },
+  "15": {
+   "dda_ideal": 13.289859336596514,
+   "dda_AR": 3.8,
+   "dda_ensemble_truncated_scan": 9.356429243920267,
+   "gans_ideal": 14.488670453631855,
+   "gans_AR": 5.060000000000002,
+   "gans_ensemble": 10.707033659902653,
+   "dda_ensemble_est": 9.821120005986575
+  },
+  "20": {
+   "dda_ideal": 13.659205716402843,
+   "dda_AR": 3.7,
+   "dda_ensemble_truncated_scan": 7.404879799059872,
+   "gans_ideal": 13.963662971829022,
+   "gans_AR": 4.920000000000002,
+   "gans_ensemble": 9.946559781703602,
+   "dda_ensemble_est": 9.729689588103303
+  },
+  "25": {
+   "dda_ideal": 12.409243713697123,
+   "dda_AR": 3.5,
+   "dda_ensemble_truncated_scan": 6.814988626526588,
+   "gans_ideal": 11.369451448295537,
+   "gans_AR": 4.760000000000002,
+   "gans_ensemble": 8.115529818073798,
+   "dda_ensemble_est": 8.857734943171028
+  }
+ },
+ "sphere": {
+  "diameter_nm": 4.0,
+  "FOM_m2_per_g": 0.21529186643127374
+ }
+}
