@@ -1,0 +1,127 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[margin=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx,amsmath,amssymb,booktabs,siunitx,hyperref,authblk}
+\usepackage[font=small,labelfont=bf]{caption}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\sisetup{range-phrase=--,range-units=single}
+\title{\textbf{Gold per degree: nanoshells, nanorods and nanospheres for 808\,nm photothermal therapy, checked against commercial batches and an in vivo experiment}}
+\author{Liia Gabdulkhakova}
+\affil{Independent research project. Code and data: \url{https://github.com/liia-gabdulkhakova/photothermal-nanoshells}}
+\date{December 2026 --- preprint, not peer reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The amount of gold that reaches a tumour is limited, so photothermal particles should be compared by the light they absorb \emph{per gram of gold} at the laser line. I compute this figure of merit (FOM) at 808\,nm for silica--gold nanoshells (Mie theory), gold nanorods (discrete dipole approximation, DDA, checked against Gans theory) and gold nanospheres, with all solvers written from scratch and validated against reference solutions. The best nanoshell with a continuous ($\geq7$\,nm) shell, a 90\,nm core with a 7\,nm shell, reaches \SI{10.4}{m^2/g}, 2.3 times the classic 110/10\,nm design; the best randomly oriented nanorods (15$\times$57\,nm) reach \SI{13.3}{m^2/g}. With realistic size spread the two are close (9.8 vs \SI{8.6}{m^2/g}); spheres are 50 times worse. An inverse analysis of commercial nanoshell batches shows that their measured plasmon peaks require gold shells 4.6--6.5\,nm thinner than measured by TEM and that only 57--74\% of the gold is optically effective, which tips the balance towards rods. A Monte Carlo light-transport and bioheat model, with tissue absorption fixed by the control animals, reproduces the \SI{37}{\celsius} rise of the in vivo experiment of Hirsch \emph{et al.} for $\gtrsim5\times10^{9}$ nanoshells per mL and shows that this rise is close to the maximum the geometry allows.
+\end{abstract}
+
+\section{Introduction}
+Gold nanoparticles convert near-infrared light, which penetrates tissue best at 650--900\,nm, into heat; this is the basis of plasmonic photothermal therapy \cite{hirsch2003,jain2006}. Particles are usually compared by their cross-sections, but in vivo the limited quantity is the mass of gold in the tumour. The useful figure of merit is therefore
+\begin{equation}
+  \mathrm{FOM} = \sigma_\mathrm{abs}(\lambda_\mathrm{laser}) / m_\mathrm{Au},
+\end{equation}
+which sets the gold dose needed for a given temperature rise. I ask (i) which particle maximises the FOM at 808\,nm; (ii) whether real nanoshells behave like the ideal model; (iii) whether a light-plus-heat model built on these cross-sections is consistent with a published in vivo experiment.
+
+\section{Methods}
+\textbf{Gold.} Johnson--Christy optical constants \cite{jc1972}; the free-electron damping is increased by $A v_F/L$ for surface scattering ($L$: shell thickness, sphere or rod radius; $A=1$, varied 0--2) \cite{kreibig}.
+
+\textbf{Spheres and shells.} Mie theory for homogeneous and core--shell spheres \cite{aden1951,bohren}; silica core $n=1.45$, water $n=1.33$. Size spread: Gauss--Hermite averages over core diameter (CV 7\%) and shell ($\pm1$\,nm).
+
+\textbf{Rods.} DDA with lattice-dispersion-relation polarisabilities and FFT-accelerated interactions \cite{draine1993,goodman1991}; rods are cylinders with hemispherical caps, diameter 6--25\,nm, aspect ratio 2.6--6. Random orientation: $\langle\sigma\rangle=(\sigma_\parallel+2\sigma_\perp)/3$. Independent check: prolate spheroids of equal length and volume in the modified long-wavelength approximation (Gans theory with dynamic depolarisation and radiation damping) \cite{meier1983}. Aspect-ratio spread: CV 10\%.
+
+\textbf{Tissue.} Light: weighted-photon Monte Carlo \cite{mcml}, Henyey--Greenstein scattering, Fresnel boundary, particle-loaded region by delta tracking. Heat: Pennes bioheat equation \cite{pennes}, axisymmetric finite volumes, implicit time stepping.
+
+\textbf{Validation} (Table~\ref{tab:val}). DDA reproduces Mie for gold spheres at the plasmon resonance within 2\%, but overestimates the small off-resonance absorption of gold by 65--100\%, a known difficulty of DDA for metals with large $|m|$. For rods at 808\,nm the resonant longitudinal mode carries 99.7\% of the absorption, and the FOM changes by only 1\% between 1.0 and 0.75\,nm lattices. For a 10\,nm gold shell the finest feasible lattice still gives $-6\ldots+19\%$ errors, so DDA is used only as a qualitative check for shells (Fig.~\ref{fig:dda}).
+
+\begin{table}[t]
+\centering\small
+\caption{Checks of the solvers before use.}\label{tab:val}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+check & result & reference \\
+\midrule
+Mie, $m=1.55$, $x=5.213$ & $Q_\mathrm{ext}=3.10543$ & 3.1054 \cite{bohren} \\
+Mie, Rayleigh limit & 0.03\% & analytic \\
+Au spheres 20/40/80\,nm & 524/527/549\,nm & 520--550 \cite{jain2006} \\
+Shell 110/10\,nm, peak & 796\,nm & $\sim$820 \cite{hirsch2003} \\
+DDA vs Mie, Au sphere, 520\,nm & $+0.3$\%, $-1.7$\% & Mie \\
+DDA rod, 1.25/1.0/0.75\,nm lattice & 12.8/13.3/13.4\,m$^2$/g & convergence \\
+Gans spheroid vs Mie (sphere) & $<2$\% & Mie \\
+MC slab, $R_d$ & $0.09737\pm0.00018$ & 0.09739 \cite{mcml} \\
+MC slab, $T_t$ & $0.66131\pm0.00029$ & 0.66096 \cite{mcml} \\
+Bioheat, heated sphere & 2\% & analytic \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig7_dda_checks.png}
+\caption{Independent full-wave check (DDA). Left: DDA minus Mie for gold spheres --- accurate at the plasmon resonance, too high off resonance. Middle: 60/10\,nm nanoshell, three lattices. Right: rods ($D=15$\,nm), DDA capped cylinders vs Gans spheroids of equal volume; ticks --- lattice convergence of the optimum.}
+\label{fig:dda}
+\end{figure*}
+
+\section{Results}
+\subsection{Optimum nanoshell}
+Figure~\ref{fig:map} maps the dipole resonance and the FOM over 783 core/shell combinations. The FOM grows as the shell gets thinner: less gold is used and a larger share of the extinction is absorbed. Below $\sim$7\,nm gold shells are usually not continuous, so this is taken as the limit. The optimum, a 90\,nm core with a 7\,nm shell (resonance 805\,nm, 61\% of extinction absorbed), reaches \SI{10.4}{m^2/g}, against \SI{4.5}{m^2/g} for the 110/10\,nm particles of Hirsch \emph{et al.}, which lose 62\% of their extinction to scattering. The optimum does not move for $A=0$--2.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_design_map.png}
+\caption{Silica--gold nanoshells in water. Left: dipole plasmon resonance; bold contour --- 808\,nm. Middle: absorption at 808\,nm per gram of gold; star --- optimum with a shell $\geq7$\,nm, circle --- design of ref.~\cite{hirsch2003}. Right: share of the extinction that is absorbed.}
+\label{fig:map}
+\end{figure*}
+
+\subsection{Nanoshells vs nanorods vs spheres}
+Rods tuned to 808\,nm need an aspect ratio of 3.7--3.8 (capped cylinders), in line with experiment \cite{jain2006}. Their FOM grows with diameter up to 15--20\,nm (less surface damping) and falls beyond (more scattering): 10.7, 13.3 and \SI{13.7}{m^2/g} for $D=10$, 15 and 20\,nm. The spheroid model, completely independent, gives \SI{14.5}{m^2/g} for $D=15$\,nm; it needs a larger aspect ratio (5.1), the known effect of the flat ends of real rods. The resonance of rods is sharp, so a 10\% spread of aspect ratios lowers the FOM to $\approx$\SI{10}{m^2/g}, while the nanoshell optimum drops only to \SI{8.6}{m^2/g} (Fig.~\ref{fig:cmp}). Rods aligned with the field would reach \SI{40}{m^2/g}, an upper bound. The best sphere at 808\,nm gives \SI{0.2}{m^2/g}: spheres absorb well, but at 520--550\,nm.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig4_comparison.png}
+\caption{Absorption at 808\,nm per gram of gold (pale --- ideal, solid --- with size spread) and the gold dose for a \SI{6}{\celsius} rise in a simple tumour model. ``Real gold'': nanoshell scaled by the optically effective gold fraction of Sec.~\ref{sec:inverse}.}
+\label{fig:cmp}
+\end{figure}
+
+\subsection{Real nanoshells: the inverse problem}\label{sec:inverse}
+Certificates of analysis of commercial batches give TEM sizes, peak wavelength, optical density and gold mass by ICP-MS \cite{ncx}. As a control, 40\,nm spheres are reproduced: peak 527 vs 526\,nm, mass extinction within 5\%. For nanoshells the TEM geometry predicts peaks 26--60\,nm too blue (Fig.~\ref{fig:inv}). Keeping the TEM core, the measured peak requires an \emph{optical} shell of 11.9, 13.0 and 10.3\,nm instead of 16.5, 19.5 and 15\,nm (insensitive to $A$, $\pm0.2$\,nm). The measured mass extinction then shows that only 57\% and 74\% of the gold acts as a smooth shell would. The alternative --- a larger core with the TEM shell --- needs cores 11--17\% larger than measured and is rejected. Shell roughness, porosity and residual seeds are likely causes. For design this means that the optimal 7\,nm optical shell corresponds to a $\sim$12\,nm TEM shell, and that real nanoshells reach only 0.57--0.74 of the ideal FOM, i.e.\ $\approx$5--\SI{6}{m^2/g}: below the rods.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/fig6_inverse.png}
+\caption{Left: extinction per gram of gold for three commercial nanoshell batches with the TEM shell (dotted) and the shell fitted to the measured peak (solid); vertical lines --- measured peaks, circles --- measured mass extinction. Right: TEM vs optical shell thickness; error bars span $A=0$--2.}
+\label{fig:inv}
+\end{figure*}
+
+\subsection{The in vivo experiment}\label{sec:tumour}
+Hirsch \emph{et al.} \cite{hirsch2003} injected 20--50\,\si{\micro L} of 110/10\,nm nanoshells $\approx$5\,mm into 1\,cm tumours, irradiated them at 820\,nm, \SI{4}{W/cm^2}, 5\,mm spot, and measured by MR thermometry 2.5\,mm below the skin a rise of $37.4\pm6.6$\,\si{\celsius} with particles and 4.7--9.1\,\si{\celsius} in six controls. The controls contain no particles and test the tissue model. With literature soft-tissue optics ($\mu_a=0.3$, $\mu_s'=10$\,cm$^{-1}$) the model gives \SI{16.5}{\celsius}, and 15--\SI{23}{\celsius} for plausible scattering, absorption and perfusion; the controls require $\mu_a\approx0.10$\,cm$^{-1}$ (Fig.~\ref{fig:heat}). With this calibrated tissue and particles spread through the tumour, the temperature rise grows with concentration and saturates at $\approx$\SI{37}{\celsius} above $10^{10}$\,mL$^{-1}$, because the loaded tumour shields itself. The measured value lies at this ceiling: it needs $\gtrsim5\times10^{9}$ shells per mL ($\gtrsim$\SI{40}{\micro g} of gold per mL). The in vivo concentration was not reported; reaching this level with 20--50\,\si{\micro L} requires a stock of $\gtrsim5\times10^{10}$\,mL$^{-1}$, or particles staying concentrated near the injection track.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig5_hirsch.png}
+\caption{Model of the experiment of ref.~\cite{hirsch2003}. Left: control heating for different tissue parameters; band --- six measured controls. Middle: temperature rise vs nanoshell concentration for literature and control-calibrated tissue; band --- measurement with nanoshells. Right: heating curves.}
+\label{fig:heat}
+\end{figure*}
+
+\section{Limitations}
+Rods are idealised (no surfactant layer, no reshaping under high fluence); nanoshells are treated as smooth with an effective thickness; particles are independent (aggregation in cells red-shifts and broadens resonances); tissue is homogeneous; the in vivo comparison assumes a uniform particle distribution. The ranking of particles is robust to these assumptions; absolute doses are order-of-magnitude estimates.
+
+\section{Conclusions}
+Per gram of gold at 808\,nm, well-tuned gold nanorods (\SI{13}{m^2/g}) and thin-shell nanoshells (\SI{10}{m^2/g}) are comparable in the ideal limit and both far ahead of spheres; the classic 110/10\,nm nanoshell is 2--3 times less efficient, mainly because it scatters. Two facts move the balance in practice: real nanoshells use only 57--74\% of their gold optically, and rods lose about a quarter of their advantage to aspect-ratio spread. The light-plus-heat model, once calibrated on control animals, is consistent with the in vivo nanoshell experiment and indicates that it operated near optical saturation. The next steps are a full-spectrum fit of measured extinction spectra and a comparison with rod batches of known aspect-ratio distribution.
+
+\begin{thebibliography}{99}\small
+\bibitem{hirsch2003} L.\,R. Hirsch \emph{et al.}, PNAS \textbf{100}, 13549 (2003).
+\bibitem{jain2006} P.\,K. Jain, K.\,S. Lee, I.\,H. El-Sayed, M.\,A. El-Sayed, J.\ Phys.\ Chem.\ B \textbf{110}, 7238 (2006).
+\bibitem{jc1972} P.\,B. Johnson, R.\,W. Christy, Phys.\ Rev.\ B \textbf{6}, 4370 (1972).
+\bibitem{kreibig} U. Kreibig, M. Vollmer, \emph{Optical Properties of Metal Clusters} (Springer, 1995).
+\bibitem{aden1951} A.\,L. Aden, M. Kerker, J.\ Appl.\ Phys.\ \textbf{22}, 1242 (1951).
+\bibitem{bohren} C.\,F. Bohren, D.\,R. Huffman, \emph{Absorption and Scattering of Light by Small Particles} (Wiley, 1983).
+\bibitem{draine1993} B.\,T. Draine, J. Goodman, Astrophys.\ J.\ \textbf{405}, 685 (1993).
+\bibitem{goodman1991} J.\,J. Goodman, B.\,T. Draine, P.\,J. Flatau, Opt.\ Lett.\ \textbf{16}, 1198 (1991).
+\bibitem{meier1983} M. Meier, A. Wokaun, Opt.\ Lett.\ \textbf{8}, 581 (1983).
+\bibitem{mcml} L. Wang, S.\,L. Jacques, L. Zheng, Comput.\ Methods Programs Biomed.\ \textbf{47}, 131 (1995).
+\bibitem{pennes} H.\,H. Pennes, J.\ Appl.\ Physiol.\ \textbf{1}, 93 (1948).
+\bibitem{ncx} nanoComposix certificates of analysis, lots DAG2471, WTJ0542, JMW2297, JAW0053.
+\end{thebibliography}
+\end{document}
