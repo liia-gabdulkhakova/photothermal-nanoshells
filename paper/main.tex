@@ -13,7 +13,7 @@
 \maketitle
 
 \begin{abstract}
-The amount of gold that reaches a tumour is limited, so photothermal particles should be compared by the light they absorb \emph{per gram of gold} at the laser line. I compute this figure of merit (FOM) at 808\,nm for silica--gold nanoshells (Mie theory), gold nanorods (discrete dipole approximation, DDA, checked against Gans theory) and gold nanospheres, with all solvers written from scratch and validated against reference solutions. The best nanoshell with a continuous ($\geq7$\,nm) shell, a 90\,nm core with a 7\,nm shell, reaches \SI{10.4}{m^2/g}, 2.3 times the classic 110/10\,nm design; the best randomly oriented nanorods (15$\times$57\,nm) reach \SI{13.3}{m^2/g}. With realistic size spread the two are close (9.8 vs \SI{8.6}{m^2/g}); spheres are 50 times worse. An inverse analysis of commercial nanoshell batches shows that their measured plasmon peaks require gold shells 4.6--6.5\,nm thinner than measured by TEM and that only 57--74\% of the gold is optically effective, which tips the balance towards rods. A Monte Carlo light-transport and bioheat model, with tissue absorption fixed by the control animals, reproduces the \SI{37}{\celsius} rise of the in vivo experiment of Hirsch \emph{et al.} for $\gtrsim5\times10^{9}$ nanoshells per mL and shows that this rise is close to the maximum the geometry allows.
+The amount of gold that reaches a tumour is limited, so photothermal particles should be compared by the light they absorb \emph{per gram of gold} at the laser line. I compute this figure of merit (FOM) at 808\,nm for silica--gold nanoshells (Mie theory), gold nanorods (discrete dipole approximation, DDA, checked against Gans theory) and gold nanospheres, with all solvers written from scratch and validated against reference solutions. The best nanoshell with a continuous ($\geq7$\,nm) shell, a 90\,nm core with a 7\,nm shell, reaches \SI{10.4}{m^2/g}, 2.3 times the classic 110/10\,nm design; the best randomly oriented nanorods (15$\times$57\,nm) reach \SI{13.3}{m^2/g}. With realistic size spread the two are close (9.8 vs \SI{8.6}{m^2/g}); spheres are 50 times worse. An inverse analysis of commercial nanoshell batches shows that their measured plasmon peaks require gold shells 4.6--6.5\,nm thinner than measured by TEM and that only 57--74\% of the gold is optically effective, which tips the balance towards rods. A Monte Carlo light-transport and bioheat model, with tissue absorption fixed by the control animals, reproduces the \SI{37}{\celsius} rise of the in vivo experiment of Hirsch \emph{et al.} for $\gtrsim5\times10^{9}$ nanoshells per mL and shows that this rise is close to the maximum the geometry allows. A global uncertainty analysis (2000 draws over ten inputs) gives rods the edge over real nanoshells in every draw, and shows that the ranking hinges on surface damping and size spread while the dose hinges on the tissue. Under nanosecond pulses, a particle-heating model reproduces the measured reshaping onset of rods (\SI{14}{mJ/cm^2}, below the skin limit) and shows that the most gold-efficient thin-shell nanoshell would melt below that limit too.
 \end{abstract}
 
 \section{Introduction}
@@ -104,11 +104,32 @@ Hirsch \emph{et al.} \cite{hirsch2003} injected 20--50\,\si{\micro L} of 110/10\
 \label{fig:heat}
 \end{figure*}
 
+
+\subsection{Uncertainty and sensitivity}\label{sec:uq}
+Ten poorly known inputs were drawn at random 2000 times (surface damping $A$, size spreads, active gold fraction, rod model error, tissue conductivity, perfusion, light attenuation, tumour size; ranges in the repository) and the chain optics $\to$ FOM $\to$ dose was recomputed each time (Fig.~\ref{fig:uq}). Median FOM with 90\% intervals: rods 9.8 (7.2--15.6), ideal nanoshells 8.2 (7.2--9.2), real nanoshells 5.3 (4.5--6.4), Hirsch nanoshells 4.2 (3.0--4.6)\,m$^2$/g. Rods beat ideal nanoshells in 77\% of draws and real ones in all draws; the 90/7 design beats the 110/10 design in all draws. Partial rank correlations show two separate questions: the \emph{dose} (8.7, 4.4--16.4\,\si{\micro g/g} for rods) is set by the tissue --- tumour size, light attenuation, perfusion --- whereas the \emph{ranking} of particles is set by surface damping, aspect-ratio spread and the active gold fraction. The rod advantage is therefore most sensitive to the least known parameter, $A$.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig8_uncertainty.png}
+\caption{Global uncertainty analysis. Left: gold dose for \SI{6}{\celsius}; middle: FOM of rods over real nanoshells; right: partial rank correlation coefficients of the inputs.}
+\label{fig:uq}
+\end{figure*}
+
+\subsection{Photostability}\label{sec:stab}
+In continuous-wave therapy one particle is only $\le$\,1\,mK warmer than its surroundings, so the particles are not stressed. Nanosecond pulses, used in photoacoustic imaging and pulsed therapy, are different. A model of one particle --- its heat capacity, an Au--water interface conductance of $10^8$\,W\,m$^{-2}$K$^{-1}$ \cite{ge2006} and conduction into water --- gives the curves of Fig.~\ref{fig:stab}. For 58$\times$16\,nm rods it predicts \SI{540}{\celsius} (445--\SI{740}{\celsius} for a two-fold change of the conductance) at \SI{13.8}{mJ/cm^2}, where 10\% of the plasmon band is measured to disappear \cite{fales2019}: reshaping by surface diffusion well below melting, as reported for rods \cite{petrova2006}. This onset lies below the skin limit for 800\,nm (\SI{31.7}{mJ/cm^2}). Commercial nanoshells reach the melting point of gold only at \SI{34}{mJ/cm^2}; the model predicts that the water around them exceeds its superheat limit already at \SI{12}{mJ/cm^2}, whereas bubbles were detected at $40\pm7$\,\si{mJ/cm^2} \cite{fales2020} --- either the model overestimates their heating about three-fold or small bubbles go undetected. The FOM-optimal 90/7 shell, thin and light, heats fastest and would melt at \SI{14}{mJ/cm^2}: the particle that uses gold best is also the least photostable under pulses.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/fig9_stability.png}
+\caption{Left: peak temperature of one particle (solid) and of the water at its surface (dotted) for a 5\,ns pulse; bands --- measured damage of rods and bubble onset for nanoshells; dashed --- skin limit. Right: steady overheating of one particle under continuous light.}
+\label{fig:stab}
+\end{figure*}
+
 \section{Limitations}
 Rods are idealised (no surfactant layer, no reshaping under high fluence); nanoshells are treated as smooth with an effective thickness; particles are independent (aggregation in cells red-shifts and broadens resonances); tissue is homogeneous; the in vivo comparison assumes a uniform particle distribution. The ranking of particles is robust to these assumptions; absolute doses are order-of-magnitude estimates.
 
 \section{Conclusions}
-Per gram of gold at 808\,nm, well-tuned gold nanorods (\SI{13}{m^2/g}) and thin-shell nanoshells (\SI{10}{m^2/g}) are comparable in the ideal limit and both far ahead of spheres; the classic 110/10\,nm nanoshell is 2--3 times less efficient, mainly because it scatters. Two facts move the balance in practice: real nanoshells use only 57--74\% of their gold optically, and rods lose about a quarter of their advantage to aspect-ratio spread. The light-plus-heat model, once calibrated on control animals, is consistent with the in vivo nanoshell experiment and indicates that it operated near optical saturation. The next steps are a full-spectrum fit of measured extinction spectra and a comparison with rod batches of known aspect-ratio distribution.
+Per gram of gold at 808\,nm, well-tuned gold nanorods (\SI{13}{m^2/g}) and thin-shell nanoshells (\SI{10}{m^2/g}) are comparable in the ideal limit and both far ahead of spheres; the classic 110/10\,nm nanoshell is 2--3 times less efficient, mainly because it scatters. Two facts move the balance in practice: real nanoshells use only 57--74\% of their gold optically, and rods lose about a quarter of their advantage to aspect-ratio spread. The light-plus-heat model, once calibrated on control animals, is consistent with the in vivo nanoshell experiment and indicates that it operated near optical saturation. For pulsed use the order reverses: rods reshape and thin shells melt within the skin limit, so thicker shells or coated rods are needed there. An interactive version of the model is linked from the repository. The next steps are a full-spectrum fit of measured extinction spectra and a comparison with rod batches of known aspect-ratio distribution.
 
 \begin{thebibliography}{99}\small
 \bibitem{hirsch2003} L.\,R. Hirsch \emph{et al.}, PNAS \textbf{100}, 13549 (2003).
@@ -122,6 +143,10 @@ Per gram of gold at 808\,nm, well-tuned gold nanorods (\SI{13}{m^2/g}) and thin-
 \bibitem{meier1983} M. Meier, A. Wokaun, Opt.\ Lett.\ \textbf{8}, 581 (1983).
 \bibitem{mcml} L. Wang, S.\,L. Jacques, L. Zheng, Comput.\ Methods Programs Biomed.\ \textbf{47}, 131 (1995).
 \bibitem{pennes} H.\,H. Pennes, J.\ Appl.\ Physiol.\ \textbf{1}, 93 (1948).
+\bibitem{ge2006} Z. Ge, D.\,G. Cahill, P.\,V. Braun, Phys.\ Rev.\ Lett.\ \textbf{96}, 186101 (2006).
+\bibitem{fales2019} A.\,M. Fales, W.\,C. Vogt, K.\,A. Wear, I.\,K. Ilev, T.\,J. Pfefer, ``Pulsed laser damage of gold nanorods in turbid media and its impact on multi-spectral photoacoustic imaging'' (2019), PMC6485005.
+\bibitem{fales2020} Nanosecond-pulse bubble-generation thresholds of gold nanospheres, nanorods and nanoshells (2020), PMC6977022.
+\bibitem{petrova2006} H. Petrova \emph{et al.}, Phys.\ Chem.\ Chem.\ Phys.\ \textbf{8}, 814 (2006).
 \bibitem{ncx} nanoComposix certificates of analysis, lots DAG2471, WTJ0542, JMW2297, JAW0053.
 \end{thebibliography}
 \end{document}
