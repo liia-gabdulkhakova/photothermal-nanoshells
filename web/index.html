@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold per degree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, exact — an instrument, not a brochure.
+   IDEA: a spectrometer bench: you build a particle, the readout shows its spectrum against the laser line.
+   PICTURE: the live absorption/scattering spectrum, large, with the NIR window and the laser marked.
+   COLOUR and TYPE: white ground, near-black ink, gold for gold, laser red for the 808 nm line; Archivo wide for numbers.
+   LAYOUT: controls left, spectrum right; readout row; comparison bars; tissue and pulse below; sources at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0f);--ink:light-dark(#111114,#ececef);--mute:light-dark(#62626b,#a2a2ab);--line:light-dark(#e3e3e7,#2a2a30);--gold:light-dark(#b8860b,#e0b440);--gold2:light-dark(#f3e6c4,#3a2f12);--laser:#d7263d;--blue:light-dark(#1f4e79,#7fb3e8);--panel:light-dark(#f6f6f8,#16161a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0 0 10px;font-stretch:112%;font-weight:800;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px;font-stretch:108%}
+.lede{max-width:68ch;color:var(--mute);margin:0}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+<h1>Which gold particle turns laser light into the most heat per gram of gold?</h1>
+<p class="lede">Build a nanoshell, nanorod or sphere and read its spectrum, its absorption at your laser line per gram of gold, and the gold dose a tumour would need. Physics from the <a href="https://github.com/liia-gabdulkhakova/photothermal-nanoshells">photothermal-nanoshells</a> project.</p>
+</div></header>
+
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.bench{grid-template-columns:minmax(0,1fr)}}
+.ctl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 15px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sl{margin:12px 0}.sl label{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.sl output{color:var(--ink);font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--gold)}
+input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--laser);outline-offset:2px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.presets button{min-height:36px;border:1px dashed var(--line);background:none;color:var(--ink);border-radius:6px;padding:0 10px;font:13px Archivo,sans-serif;cursor:pointer}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap;margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+</style>
+<main class="band" style="padding-top:8px"><div class="wrap bench">
+ <section class="ctl" aria-label="Particle">
+  <div class="tabs" role="group" aria-label="Particle type">
+   <button id="t-shell" aria-pressed="true">Nanoshell</button><button id="t-rod" aria-pressed="false">Nanorod</button><button id="t-sphere" aria-pressed="false">Sphere</button>
+  </div>
+  <div id="c-shell">
+   <div class="sl"><label for="core">Silica core diameter <output id="o-core"></output></label><input id="core" type="range" min="60" max="200" step="1" value="90"></div>
+   <div class="sl"><label for="shell">Gold shell thickness <output id="o-shell"></output></label><input id="shell" type="range" min="4" max="30" step="0.5" value="7"></div>
+   <p class="note" style="margin:4px 0 0">Shells thinner than ~7 nm are usually not continuous.</p>
+   <div class="presets"><button data-p="90,7">Optimum 90/7</button><button data-p="110,10">Hirsch 2003</button><button data-p="120,12">Commercial (optical)</button></div>
+  </div>
+  <div id="c-rod" hidden>
+   <div class="sl"><label for="rd">Rod diameter <output id="o-rd"></output></label><input id="rd" type="range" min="6" max="30" step="1" value="15"></div>
+   <div class="sl"><label for="ar">Aspect ratio (length/diameter) <output id="o-ar"></output></label><input id="ar" type="range" min="1.5" max="6" step="0.05" value="3.8"></div>
+   <div class="presets"><button data-r="15,3.8">Optimum 15×57</button><button data-r="10,4">10×40</button><button data-r="25,3.7">25×93</button></div>
+  </div>
+  <div id="c-sphere" hidden>
+   <div class="sl"><label for="sd">Sphere diameter <output id="o-sd"></output></label><input id="sd" type="range" min="10" max="150" step="5" value="40"></div>
+  </div>
+  <div class="sl" style="margin-top:20px"><label for="lam">Laser wavelength <output id="o-lam"></output></label><input id="lam" type="range" min="650" max="1064" step="1" value="808"></div>
+ </section>
+ <section aria-label="Spectrum">
+  <div class="fig" id="specfig"><svg id="spec" role="img" aria-label="Absorption and scattering spectrum per gram of gold"></svg></div>
+  <div class="legend"><span><i style="background:var(--gold)"></i>absorption (→ heat)</span><span><i style="background:var(--blue)"></i>scattering (lost for heating)</span><span><i style="background:var(--laser)"></i>laser</span><span>shaded: tissue window 650–900 nm</span></div>
+ </section>
+</div></main>
+
+<style>
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
+@media(max-width:820px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.read div{padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
+.read b{display:block;font-size:clamp(26px,3.4vw,40px);font-stretch:118%;font-weight:800;line-height:1.1;white-space:nowrap}
+.read span{font-size:13px;color:var(--mute)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="read" id="read">
+  <div><b id="k-fom">–</b><span>absorbed at the laser, m² per gram of gold</span></div>
+  <div><b id="k-res">–</b><span>plasmon resonance (absorption peak)</span></div>
+  <div><b id="k-frac">–</b><span>share of removed light that becomes heat</span></div>
+  <div><b id="k-dose">–</b><span>gold dose for +6 °C at the tumour centre</span></div>
+ </div>
+</div></section>
+
+<style>
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:18px;background:var(--panel);border-radius:3px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--gold)}
+.bar.you .t i{background:var(--laser)}.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 80px}.bar .t{grid-column:1/-1;order:3}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section class="band" style="background:var(--panel)"><div class="wrap two">
+ <div>
+  <h2>Against the reference particles at <span id="lam2">808</span> nm</h2>
+  <div class="bars" id="bars"></div>
+  <p class="note">Ideal particles. Commercial nanoshells use only 57–74 % of their gold optically and rods lose ~25 % to aspect-ratio spread (see the preprint).</p>
+ </div>
+ <div>
+  <h2>Tumour and laser</h2>
+  <div class="sl"><label for="I">Continuous intensity <output id="o-I"></output></label><input id="I" type="range" min="0.2" max="4" step="0.1" value="1"></div>
+  <div class="sl"><label for="at">Tumour diameter <output id="o-at"></output></label><input id="at" type="range" min="4" max="20" step="1" value="10"></div>
+  <div class="sl"><label for="mu">Light attenuation in tissue <output id="o-mu"></output></label><input id="mu" type="range" min="1" max="4" step="0.1" value="2"></div>
+  <div class="sl"><label for="pf">Perfusion <output id="o-pf"></output></label><input id="pf" type="range" min="-3.5" max="-2.5" step="0.05" value="-3"></div>
+  <div class="sl"><label for="F">Pulse fluence (5 ns) <output id="o-F"></output></label><input id="F" type="range" min="1" max="60" step="1" value="20"></div>
+  <p id="pulse" style="margin:6px 0 0"></p>
+  <p class="note">Dose: steady Pennes bioheat solution for a uniformly loaded spherical tumour, light averaged over its depth. Pulse: the particle's heat capacity plus conduction into water through an Au–water interface conductance of 10⁸ W/m²K; it reproduces the measured reshaping onset of rods. Skin limit for 5 ns pulses at 800 nm: 31.7 mJ/cm².</p>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap note" style="font-size:14px">
+Shells and spheres: exact Mie theory, precomputed (Johnson &amp; Christy gold with surface damping, silica n = 1.45, water n = 1.33). Rods: Gans spheroid with dynamic depolarisation, scaled to the discrete-dipole result for 15×57 nm rods, randomly oriented. Code, validation and preprint: <a href="https://github.com/liia-gabdulkhakova/photothermal-nanoshells">github.com/liia-gabdulkhakova/photothermal-nanoshells</a> · Liia Gabdulkhakova, 2026.
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let D=null, type='shell';
+const RHO=19.3e6, RHO_AU=19300, C_AU=129, RHO_SI=2200, C_SI=740, HB=6.582119569e-16, WP=9.0, G0=0.07, VF=1.4e6, NM=1.33;
+// complex helpers
+const C=(re,im=0)=>({re,im}), add=(a,b)=>C(a.re+b.re,a.im+b.im), sub=(a,b)=>C(a.re-b.re,a.im-b.im),
+ mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re), div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return C((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d)};
+function epsAu(lam,L){ // Johnson-Christy (linear in energy) + surface damping
+  const E=1239.841984/lam, t=D.jcE; let i=1; while(i<t.length-1&&t[i][0]<E)i++;
+  const [e0,n0,k0]=t[i-1],[e1,n1,k1]=t[i], f=(E-e0)/(e1-e0), n=n0+f*(n1-n0), k=k0+f*(k1-k0);
+  let eps=C(n*n-k*k,2*n*k);
+  const g=G0+HB*VF/(L*1e-9), dr=gg=>div(C(-WP*WP),C(E*E,gg*E));
+  return add(sub(eps,dr(G0)),dr(g));
+}
+function rod(lam,d,ar){ // per gram of gold (m^2/g), random orientation, and the real rod volume (nm^3)
+  // Gans spheroid with the rod's length and volume; a capped cylinder of aspect ratio ar resonates like this
+  // construction at aspect ratio 1+1.46(ar-1) (fitted to our DDA runs); absorption scaled to the DDA optimum.
+  const vol=(dd,LL)=>Math.PI*(dd/2)**2*(LL-dd)+4/3*Math.PI*(dd/2)**3, Vr=vol(d,d*ar);
+  const ai=1+1.46*(ar-1), L=d*ai, V=vol(d,L), a=L/2, b=Math.sqrt(3*V/(4*Math.PI*a));
+  const e=Math.sqrt(Math.max(1-(b/a)**2,1e-9)), Lz=e<1e-3?1/3:(1-e*e)/(e*e)*(Math.log((1+e)/(1-e))/(2*e)-1), Lx=(1-Lz)/2;
+  const eps=epsAu(lam,d/2), em=NM*NM, k=2*Math.PI*NM/lam; let A=0,S=0;
+  for(const [Li,aa,w] of [[Lz,a,1/3],[Lx,b,2/3]]){
+    let al=mul(C(V/(4*Math.PI)),div(sub(eps,C(em)),add(C(em),mul(C(Li),sub(eps,C(em))))));
+    al=div(al,sub(sub(C(1),mul(C(k*k/aa),al)),mul(C(0,2/3*k**3),al)));
+    const ext=4*Math.PI*k*al.im, sca=8*Math.PI/3*k**4*(al.re**2+al.im**2); A+=w*(ext-sca); S+=w*sca;
+  }
+  const mg=V*1e-27*RHO_AU*1e3;
+  return {abs:A*1e-18/mg*D.rod_dda_over_gans, sca:S*1e-18/mg, V:Vr};
+}
+const interp=(x,xs,ys)=>{if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i]){const f=(x-xs[i-1])/(xs[i]-xs[i-1]);return ys[i-1]+f*(ys[i]-ys[i-1])}return ys[ys.length-1]};
+function shellSpec(dc,t){ // bilinear in (core, shell): per-gram arrays over D.lams
+  const ci=Math.min(Math.max((dc-60)/5,0),D.cores.length-1.001), si=Math.min(Math.max(t-4,0),D.shells.length-1.001);
+  const c0=Math.floor(ci), s0=Math.floor(si), fc=ci-c0, fs=si-s0, n=D.shells.length, idx=(c,s)=>c*n+s;
+  const mix=arr=>D.lams.map((_,j)=>(1-fc)*(1-fs)*arr[idx(c0,s0)][j]+fc*(1-fs)*arr[idx(c0+1,s0)][j]+(1-fc)*fs*arr[idx(c0,s0+1)][j]+fc*fs*arr[idx(c0+1,s0+1)][j]);
+  return {abs:mix(D.shell_abs), sca:mix(D.shell_sca)};
+}
+function sphereSpec(d){const i=Math.min(Math.max((d-10)/5,0),D.spheres.length-1.001),i0=Math.floor(i),f=i-i0;
+  const mix=a=>D.lams.map((_,j)=>(1-f)*a[i0][j]+f*a[i0+1][j]);return {abs:mix(D.sphere_abs),sca:mix(D.sphere_sca)}}
+function particle(){ // spectrum per gram, mass and heat capacity
+  if(type==='shell'){const dc=+$('core').value,t=+$('shell').value,rc=dc/2,ro=rc+t,vAu=4/3*Math.PI*(ro**3-rc**3)*1e-27,vSi=4/3*Math.PI*rc**3*1e-27;
+    return {...shellSpec(dc,t), m:vAu*RHO_AU*1e3, cap:vAu*RHO_AU*C_AU+vSi*RHO_SI*C_SI, label:`shell ${dc}/${t} nm`}}
+  if(type==='rod'){const d=+$('rd').value,ar=+$('ar').value;
+    const r=D.lams.map(l=>rod(l,d,ar)), V=r[0].V*1e-27, m=V*RHO_AU*1e3;
+    return {abs:r.map(x=>x.abs), sca:r.map(x=>x.sca), m, cap:V*RHO_AU*C_AU, label:`rod ${d}×${Math.round(d*ar)} nm`, d, ar}}
+  const d=+$('sd').value, V=4/3*Math.PI*(d/2)**3*1e-27; return {...sphereSpec(d), m:V*RHO_AU*1e3, cap:V*RHO_AU*C_AU, label:`sphere ${d} nm`};
+}
+function fomAt(p,lam){ if(p.d)return rod(lam,p.d,p.ar).abs; return interp(lam,D.lams,p.abs) }
+function dose(fom){ // ug per g tissue for +6 C at tumour centre
+  const I=+$('I').value*1e4, a=+$('at').value/2*1e-3, mu=+$('mu').value*100, w=10**+$('pf').value, k=0.5, rc=4e6;
+  const fl=(1-Math.exp(-2*mu*a))/(2*mu*a), m=Math.sqrt(w*rc/k), g=(1-(1+m*a)*Math.exp(-m*a))/(rc*w);
+  return 6/(fom*I*fl*g);
+}
+function pulsePeak(sigma,cap,R,Fmj,G=1e8){ // lumped particle + radial conduction in water, implicit; 5 ns Gaussian pulse
+  const n=120,K=0.6,RC=4.18e6,F=Fmj*10,fwhm=5e-9,sd=fwhm/2.3548,t0=3*fwhm,dt=0.1e-9,nt=600;
+  const r=[];for(let i=0;i<=n;i++)r.push(R*Math.pow(200,i/n));
+  const rc=[],vol=[],area=r.map(x=>4*Math.PI*x*x);for(let i=0;i<n;i++){rc.push((r[i]+r[i+1])/2);vol.push(4/3*Math.PI*(r[i+1]**3-r[i]**3))}
+  const cond=new Array(n+1).fill(0);for(let i=1;i<n;i++)cond[i]=K*area[i]/(rc[i]-rc[i-1]);
+  const gi=1/(1/(G*area[0])+1/(K*area[0]/(rc[0]-r[0])));
+  let T=new Array(n+1).fill(0),pk=0;const N=n+1,a=new Array(N),b=new Array(N),c=new Array(N),d=new Array(N);
+  for(let k=0;k<nt;k++){const t=(k+1)*dt,P=sigma*F*Math.exp(-0.5*((t-t0)/sd)**2)/(sd*Math.sqrt(2*Math.PI));
+    a[0]=0;b[0]=cap/dt+gi;c[0]=-gi;d[0]=cap/dt*T[0]+P;
+    for(let i=0;i<n;i++){const j=i+1,cp=RC*vol[i]/dt,L=i===0?gi:cond[i],Rr=i<n-1?cond[i+1]:0;a[j]=-L;b[j]=cp+L+Rr;c[j]=i<n-1?-Rr:0;d[j]=cp*T[j]}
+    for(let j=1;j<N;j++){const m=a[j]/b[j-1];b[j]-=m*c[j-1];d[j]-=m*d[j-1]}
+    T[N-1]=d[N-1]/b[N-1];for(let j=N-2;j>=0;j--)T[j]=(d[j]-c[j]*T[j+1])/b[j];
+    if(T[0]>pk)pk=T[0]}
+  return pk;
+}
+const fmt=(x,d=1)=>x>=100?x.toFixed(0):x.toFixed(d);
+function drawSpec(p,lam){
+  const s=$('spec'),W=s.clientWidth,H=s.clientHeight,ml=46,mr=12,mt=14,mb=34, x0=500,x1=1100;
+  const ymax=Math.max(1,...p.abs,...p.sca)*1.1, X=l=>ml+(l-x0)/(x1-x0)*(W-ml-mr), Y=v=>mt+(1-v/ymax)*(H-mt-mb);
+  const path=a=>a.map((v,i)=>(i?'L':'M')+X(D.lams[i]).toFixed(1)+','+Y(v).toFixed(1)).join('');
+  const area=a=>path(a)+`L${X(x1)},${Y(0)}L${X(x0)},${Y(0)}Z`;
+  let g=`<rect x="${X(650)}" y="${mt}" width="${X(900)-X(650)}" height="${H-mt-mb}" fill="var(--gold2)" opacity=".55"/>`;
+  const step=ymax>20?10:ymax>8?2:ymax>3?1:0.5;
+  for(let v=0;v<ymax;v+=step)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`;
+  for(let l=500;l<1100;l+=100)g+=`<text x="${X(l)}" y="${H-12}" text-anchor="middle" font-size="12" fill="var(--mute)">${l}</text>`;
+  g+=`<text x="${W-mr}" y="${H-12}" text-anchor="end" font-size="12" fill="var(--mute)">${W<520?'':'wavelength, nm'}</text>`;
+  g+=`<text x="${ml}" y="${mt-2}" font-size="12" fill="var(--mute)">m² per gram of gold</text>`;
+  g+=`<path d="${area(p.abs)}" fill="var(--gold)" opacity=".16"/><path d="${path(p.abs)}" fill="none" stroke="var(--gold)" stroke-width="2.6"/>`;
+  g+=`<path d="${path(p.sca)}" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+  const f=fomAt(p,lam);
+  g+=`<line x1="${X(lam)}" x2="${X(lam)}" y1="${mt}" y2="${H-mb}" stroke="var(--laser)" stroke-width="2"/><circle cx="${X(lam)}" cy="${Y(f)}" r="5" fill="var(--laser)"/>`;
+  g+=`<text x="${X(lam)+(X(lam)>W-90?-6:6)}" y="${mt+14}" text-anchor="${X(lam)>W-90?'end':'start'}" font-size="13" font-weight="700" fill="var(--laser)">${lam} nm</text>`;
+  s.innerHTML=g;
+}
+function update(){
+  if(!D)return;
+  $('o-core').textContent=$('core').value+' nm'; $('o-shell').textContent=$('shell').value+' nm';
+  $('o-rd').textContent=$('rd').value+' nm'; $('o-ar').textContent=(+$('ar').value).toFixed(2)+` (${Math.round($('rd').value*$('ar').value)} nm long)`;
+  $('o-sd').textContent=$('sd').value+' nm'; $('o-lam').textContent=$('lam').value+' nm';
+  $('o-I').textContent=(+$('I').value).toFixed(1)+' W/cm²'; $('o-at').textContent=$('at').value+' mm';
+  $('o-mu').textContent=(+$('mu').value).toFixed(1)+' /cm'; $('o-pf').textContent=(10**+$('pf').value*1e3).toFixed(1)+'×10⁻³ /s';
+  $('o-F').textContent=$('F').value+' mJ/cm²';
+  const lam=+$('lam').value, p=particle(), f=fomAt(p,lam);
+  const ia=p.abs.indexOf(Math.max(...p.abs)), ext=f+(p.d?rod(lam,p.d,p.ar).sca:interp(lam,D.lams,p.sca));
+  $('k-fom').textContent=fmt(f,2); $('k-res').textContent=D.lams[ia]+' nm'; $('k-frac').textContent=Math.round(100*f/ext)+' %';
+  const ds=dose(f); $('k-dose').textContent=(ds>9999?'>10⁴':fmt(ds))+' µg/g';
+  $('lam2').textContent=lam; drawSpec(p,lam);
+  const refs=[['Your particle: '+p.label,f,true],['Nanoshell 90/7 (optimum at 808)',interp(lam,D.lams,shellSpec(90,7).abs)],
+    ['Nanoshell 110/10 (Hirsch 2003)',interp(lam,D.lams,shellSpec(110,10).abs)],['Nanorod 15×57 (optimum at 808)',rod(lam,15,3.8).abs],
+    ['Gold sphere 40 nm',interp(lam,D.lams,sphereSpec(40).abs)]];
+  const mx=Math.max(...refs.map(r=>r[1]))||1;
+  $('bars').innerHTML=refs.map(([n,v,y])=>`<div class="bar${y?' you':''}"><span>${n}</span><div class="t"><i style="width:${(100*v/mx).toFixed(1)}%"></i></div><span class="v">${fmt(v,2)} m²/g</span></div>`).join('');
+  const sigma=f*p.m, Reff=p.d?Math.sqrt((Math.PI*p.d*(p.d*p.ar-p.d)+Math.PI*p.d*p.d)/(4*Math.PI))*1e-9:
+    (type==='shell'?(+$('core').value/2+ +$('shell').value):+$('sd').value/2)*1e-9;
+  const T=20+pulsePeak(sigma,p.cap,Reff,+$('F').value);
+  $('pulse').innerHTML=`One ${p.label} absorbs ${Math.round(sigma*1e18).toLocaleString('en')} nm² at ${lam} nm. A ${$('F').value} mJ/cm² pulse heats it to about <b>${fmt(T,0)} °C</b>${T>1064?' — above the melting point of gold':T>500&&p.d?' — rods of this kind already reshape':''}.`;
+}
+for(const id of ['core','shell','rd','ar','sd','lam','I','at','mu','pf','F'])$(id).addEventListener('input',update);
+for(const t of ['shell','rod','sphere'])$('t-'+t).addEventListener('click',()=>{type=t;for(const u of ['shell','rod','sphere']){$('t-'+u).setAttribute('aria-pressed',u===t);$('c-'+u).hidden=u!==t}update()});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const [c,s]=b.dataset.p.split(',');$('core').value=c;$('shell').value=s;update()}));
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{const [d,a]=b.dataset.r.split(',');$('rd').value=d;$('ar').value=a;update()}));
+const ro=new ResizeObserver(update); ro.observe($('specfig'));
+$('spec').innerHTML='<text x="20" y="40" fill="currentColor">Loading optical tables…</text>';
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;D.jcE=d.jc.map(([w,n,k])=>[1.239841984/w,n,k]).sort((a,b)=>a[0]-b[0]);update()})
+ .catch(()=>{$('spec').innerHTML='<text x="20" y="40" fill="currentColor">Could not load data.json</text>'});
+}
+</script>
+</body>
+</html>
