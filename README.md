@@ -4,7 +4,7 @@
 validated; used to rank gold nanoparticles by heat per gram of gold, to test them against commercial batches, and to
 reproduce a published in vivo experiment.*
 
-**Author:** Liia Gabdulkhakova · **Preprint:** [`paper/main.pdf`](paper/main.pdf) (4 pages)
+**Author:** Liia Gabdulkhakova · **Preprint:** [`paper/main.pdf`](paper/main.pdf) (5 pages) · **Interactive model:** [`web/index.html`](web/index.html)
 
 ## The question
 
@@ -28,6 +28,16 @@ per gram of gold**. Which particle is best by this measure — and do real parti
 5. **The in vivo experiment of Hirsch et al. is reproduced.** The control mice (no particles) fix tissue absorption
    (μa ≈ 0.10 cm⁻¹); with it, the measured 37 °C rise needs ≳ 5×10⁹ nanoshells/mL and sits at the ceiling the
    geometry allows — the loaded tumour shields itself above ~10¹⁰ mL⁻¹.
+6. **The ranking survives the uncertainties.** In 2000 random draws over ten uncertain inputs, rods beat real
+   nanoshells every time and ideal ones in 77 % of draws. The *dose* depends on the tissue (tumour size, light
+   attenuation, perfusion); the *ranking* depends on surface damping, size spread and active gold fraction.
+7. **But not under pulsed light.** Under 5 ns pulses, a particle-heating model reproduces the measured reshaping onset
+   of rods (13.8 mJ/cm², particle at ≈ 540 °C) — below the 31.7 mJ/cm² skin limit — and shows that the gold-efficient
+   thin 90/7 shell would melt at ≈ 14 mJ/cm². Thicker commercial shells survive to ≈ 34 mJ/cm². Under continuous light
+   particles stay within 1 mK of their surroundings.
+
+![uncertainty](figures/fig8_uncertainty.png)
+![stability](figures/fig9_stability.png)
 
 ## What is in the repository
 
@@ -44,6 +54,9 @@ per gram of gold**. Which particle is best by this measure — and do real parti
 | inverse problem | commercial batches: TEM vs optics | `scripts/inverse.py` |
 | in vivo experiment | Hirsch et al. 2003: controls → tissue, then particle concentration | `scripts/hirsch.py`, `scripts/hirsch_cal.py` |
 | final ranking with size spread | | `scripts/compare.py` |
+| uncertainty and sensitivity | 2000-draw Monte Carlo, partial rank correlations | `scripts/uncertainty.py` |
+| photostability | particle heat capacity + interface conductance + radial conduction, vs measured damage thresholds | `scripts/stability.py` |
+| interactive page | precomputed Mie tables + live Gans rods, bioheat dose and pulse heating in the browser | `web/`, `scripts/web_data.py` |
 
 ## Validation
 
@@ -84,6 +97,7 @@ python scripts/dda_checks.py; python scripts/dda_vs_mie.py
 python scripts/inverse.py
 python scripts/hirsch.py; python scripts/hirsch_cal.py; python scripts/hirsch_figure.py   # ~20 min
 python scripts/compare.py
+python scripts/uncertainty.py 2000; python scripts/stability.py; python scripts/web_data.py
 cd paper && pdflatex main.tex
 ```
 
@@ -94,4 +108,4 @@ Johnson & Christy, Phys. Rev. B 6, 4370 (1972) · Aden & Kerker, J. Appl. Phys. 
 Clusters* (1995) · Draine & Goodman, ApJ 405, 685 (1993) · Goodman, Draine & Flatau, Opt. Lett. 16, 1198 (1991) ·
 Meier & Wokaun, Opt. Lett. 8, 581 (1983) · Wang, Jacques & Zheng, Comput. Methods Programs Biomed. 47, 131 (1995) ·
 Pennes, J. Appl. Physiol. 1, 93 (1948) · Jain et al., J. Phys. Chem. B 110, 7238 (2006) · Hirsch et al., PNAS 100,
-13549 (2003) · nanoComposix certificates of analysis (lots DAG2471, WTJ0542, JMW2297, JAW0053).
+13549 (2003) · Ge, Cahill & Braun, PRL 96, 186101 (2006) · Petrova et al., PCCP 8, 814 (2006) · Fales et al. 2019 (PMC6485005) and 2020 (PMC6977022) · Marino et al., J. Theor. Biol. 254, 178 (2008) · nanoComposix certificates of analysis (lots DAG2471, WTJ0542, JMW2297, JAW0053).
