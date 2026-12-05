@@ -8,6 +8,8 @@ and to compare it with a published in vivo experiment.*
 
 **Author:** Liia Gabdulkhakova · **Preprint:** [`paper/main.pdf`](paper/main.pdf) · **Interactive model:** [liia-gabdulkhakova.github.io/photothermal-nanoshells/web](https://liia-gabdulkhakova.github.io/photothermal-nanoshells/web/)
 
+Developed locally and uploaded to GitHub in December 2026.
+
 ## The question
 
 Photothermal therapy heats a tumour loaded with gold nanoparticles using near-infrared light (650–900 nm penetrates
