@@ -4,7 +4,7 @@
 validated; used to rank gold nanoparticles by heat per gram of gold, to test them against commercial batches, and to
 reproduce a published in vivo experiment.*
 
-**Author:** Liia Gabdulkhakova · **Preprint:** [`paper/main.pdf`](paper/main.pdf) (5 pages) · **Interactive model:** [`web/index.html`](web/index.html)
+**Author:** Liia Gabdulkhakova · **Preprint:** [`paper/main.pdf`](paper/main.pdf) (5 pages) · **Interactive model:** [liia-gabdulkhakova.github.io/photothermal-nanoshells/web](https://liia-gabdulkhakova.github.io/photothermal-nanoshells/web/)
 
 ## The question
 
