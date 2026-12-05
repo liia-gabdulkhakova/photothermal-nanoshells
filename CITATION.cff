@@ -1,19 +1,21 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
-title: "Gold per degree: nanoshells vs nanorods vs nanospheres for 808 nm photothermal therapy"
+title: "Gold nanoshells vs nanorods per gram of gold at 808 nm"
 abstract: >-
   Mie theory, discrete dipole approximation, Monte Carlo light transport and
   Pennes bioheat modelling, written from scratch in Python and validated against
   analytical benchmarks, used to compare gold nanoshells, nanorods and
   nanospheres for 808 nm photothermal therapy per gram of gold. Includes inverse
   analysis of commercial batches, calibration on published in vivo data,
-  uncertainty and sensitivity analysis, pulsed-laser photostability, a 5-page
-  preprint and an interactive web model.
+  uncertainty and sensitivity analysis over three gold optical data sets,
+  pulsed-laser photostability, a preprint and an interactive web model.
 authors:
   - family-names: Gabdulkhakova
     given-names: Liia
+    orcid: "https://orcid.org/0009-0004-3281-9018"
 license: MIT
+doi: 10.5281/zenodo.24867706
 repository-code: "https://github.com/liia-gabdulkhakova/photothermal-nanoshells"
 url: "https://liia-gabdulkhakova.github.io/photothermal-nanoshells/web/"
 keywords:
@@ -25,5 +27,5 @@ keywords:
   - discrete dipole approximation
   - Monte Carlo light transport
   - bioheat
-version: 1.0.0
-date-released: 2026-12-05
+version: 1.1.0
+date-released: 2026-12-06
