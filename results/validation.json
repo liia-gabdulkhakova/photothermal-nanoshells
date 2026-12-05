@@ -12,8 +12,23 @@
  "Au_sphere_20nm_peak_nm": 524.0,
  "Au_sphere_40nm_peak_nm": 527.0,
  "Au_sphere_80nm_peak_nm": 549.0,
- "Hirsch_shell_55_10_peak_nm": [
+ "Hirsch_shell_110_10_peak_nm": [
   795.0,
   820
- ]
+ ],
+ "gans_sphere_limit_rel_dev_520_808": [
+  0.014761943837023894,
+  -0.009075372538099535
+ ],
+ "mc_slab_Rd_mean_se_ref": [
+  0.09718908848024008,
+  9.48468379867995e-05,
+  0.09739
+ ],
+ "mc_slab_Tt_mean_se_ref": [
+  0.6610043257770972,
+  0.00017311006077664397,
+  0.66096
+ ],
+ "bioheat_sphere_rel_dev": -0.021065890008703514
 }
