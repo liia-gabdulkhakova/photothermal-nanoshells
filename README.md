@@ -12,7 +12,8 @@ and to compare it with a published in vivo experiment.*
 
 Photothermal therapy heats a tumour loaded with gold nanoparticles using near-infrared light (650–900 nm penetrates
 tissue best). How much gold reaches a tumour is limited, so the number that matters is **absorption at the laser line
-per gram of gold**. Which particle is best by this measure — and do real particles and real tumours behave like the model?
+per gram of gold**. Here particles are ranked by this measure, and the ranking is tested against commercial batches
+and one in vivo study.
 
 ## Previous work and what is new here
 
@@ -35,29 +36,33 @@ absorption fixed by the control animals.
 ![comparison](figures/fig4_comparison.png)
 
 1. **Best nanoshell** (continuous shell ≥ 7 nm): silica core 90 nm + gold shell 7 nm, **10.8 m²/g** at 808 nm
-   (9.8–10.8 m²/g for surface-damping constant A = 0–2), resonance at 805 nm, 52 % of extinction absorbed. This is
+   (9.8 / 10.8 / 10.4 m²/g for surface-damping constant A = 0 / 1 / 2: damping lowers the peak but broadens it towards
+   808 nm and raises the absorbed share, so the value is highest near A = 1), resonance at 805 nm, 52 % of extinction absorbed. This is
    2.7× the classic 110/10 nm design of Hirsch et al. (2003, 4.0 m²/g), which loses 70 % of its extinction to scattering.
 2. **Best nanorods** (random orientation): 15 × 57 nm, **17.7 m²/g** (DDA; lattice 1.25 / 1.0 / 0.75 nm gives
    16.4 / 17.7 / 18.1 m²/g); an independent spheroid model gives 19.5 m²/g. Rods need aspect ratio 3.7–3.8 for 808 nm,
    as in experiments. Diameters 10–20 nm are all within 15 % of the best.
 3. **With realistic size spread the gap narrows**: rods ≈ 11.5 m²/g (sharp resonance, 10 % aspect-ratio spread),
-   nanoshells 8.5 m²/g. Gold spheres: 0.17 m²/g — about 60× worse than the best shell at 808 nm (they absorb at 520–550 nm).
+   nanoshells 8.5 m²/g. Gold spheres: 0.17 m²/g, about 60× worse than the best shell at 808 nm (they absorb at 520–550 nm).
 4. **Real nanoshells are worse than ideal ones.** Certificates of commercial batches (TEM, peak, OD, ICP-MS gold)
    can only be reproduced with gold shells 4.7–6.6 nm *thinner* than TEM shows, and only **53–68 % of the gold is
    optically effective**. The two values come from the two batches whose certificates give a mass extinction; the
    third batch (JMW2297) has no such number and gives only the shell thickness. This puts real nanoshells
    (≈ 4.5–5.8 m²/g) at less than half the rods.
-5. **The in vivo experiment of Hirsch et al. is consistent with the model.** The control mice (no particles) fix
+5. **In vivo experiment of Hirsch et al.: compatible with the model within its error.** The control mice (no particles) fix
    tissue absorption (μa ≈ 0.10 cm⁻¹); with it, the measured 37 °C rise needs ≳ 6×10⁹ nanoshells/mL. Above
-   ~10¹⁰ mL⁻¹ the predicted rise saturates at 35–36 °C, because the loaded tumour shields itself — so the experiment
-   sits at this ceiling and only a lower bound on the concentration can be given.
-6. **The ranking survives the uncertainties.** In 2000 random draws over ten uncertain inputs and the three gold data
+   ~10¹⁰ mL⁻¹ the predicted rise saturates at 35–36 °C, because the loaded tumour shields itself. The measured 37.4 ± 6.6 °C
+   lies at this ceiling, so only a lower bound on the concentration can be given.
+6. **Uncertainty analysis: rods stay ahead in all 2000 draws.** In 2000 random draws over ten uncertain inputs and the three gold data
    sets, rods beat real nanoshells in every draw (by 2.5×, 90 % range 1.8–4.1×) and ideal nanoshells in 99 % of draws.
    Each gold data set alone gives the same picture (rods/real shells 2.4×, 2.6×, 2.6×). The *dose* depends on the
    tissue (tumour size, light attenuation, perfusion); the *ranking* depends on surface damping, rod size spread and
-   the active gold fraction.
-7. **But not under pulsed light.** Under 5 ns pulses a particle-heating model (heat capacity, Au–water interface
-   conductance, conduction into water, latent heat of melting) puts a 16 × 58 nm rod at ≈ 800 °C (660–1100 °C over
+   the active gold fraction. The comparison is not fully symmetric: nanoshells are penalised by the measured active
+   gold fraction of real batches, while rods get only an aspect-ratio spread. Surfactant (CTAB) layers, spherical
+   by-products and rod-batch certificates are not modelled; they would lower the rod values too.
+7. **Pulsed light: damage below the skin limit.** Under 5 ns pulses a particle-heating model (heat
+   capacity, Au–water interface conductance, conduction into water; latent heat added to get the full-melting
+   fluence) puts a 16 × 58 nm rod at ≈ 800 °C (660–1100 °C over
    the conductance range) at the measured reshaping onset of 13.8 mJ/cm²; its predicted melting onset, 18 mJ/cm²,
    lies between the measured onset and the 50 % reshaping fluence (23 mJ/cm²). The gold-efficient thin 90/7 shell
    would start to melt at ≈ 14 mJ/cm², below the 31.7 mJ/cm² skin limit; a thicker commercial shell (120/11.9 nm)
@@ -96,15 +101,18 @@ absorption fixed by the control animals.
 | nanoshell 110/10 nm | 795 nm | ~820 nm measured (Hirsch et al. 2003); see note below |
 | DDA vs Mie, gold sphere at plasmon | +0.05 %, −1.8 % | Mie |
 | DDA nanorod, lattice 1.25 / 1.0 / 0.75 nm | 16.4 / 17.7 / 18.1 m²/g | convergence |
-| Gans spheroid, sphere limit | < 2 % | Mie |
-| Monte Carlo slab (μa = 10, μs = 90 cm⁻¹, g = 0.75) | Rd = 0.09737 ± 0.00018, Tt = 0.66131 ± 0.00029 | 0.09739, 0.66096 (van de Hulst / MCML) |
-| bioheat, heated sphere, steady state | 2 % | analytic Pennes solution |
-| 40 nm spheres, commercial batch | peak 527 vs 526 nm, mass extinction within 5 % | certificate |
+| Gans spheroid, sphere limit (520 / 808 nm) | +1.5 %, −0.9 % | Mie |
+| Monte Carlo slab (μa = 10, μs = 90 cm⁻¹, g = 0.75) | Rd = 0.09719 ± 0.00009, Tt = 0.66100 ± 0.00017 | 0.09739, 0.66096 (van de Hulst / MCML) |
+| bioheat, heated sphere, steady state | −2.1 % | analytic Pennes solution |
+| 40 nm spheres, commercial batch | peak 527 vs 526 nm, mass extinction +8 % | certificate |
+
+All values in this table are written to `results/validation.json` by `scripts/validate.py`, except the DDA rows
+(`results/dda_checks.json`) and the commercial-batch row (`results/inverse.json`).
 
 The 110/10 nm shell peaks 25 nm bluer than measured; real shells are rough and thinner than nominal (result 4), both
 of which shift the resonance to the red, so this is the expected direction.
 
-Found along the way: DDA overestimates the *off-resonance* absorption of gold by 75–115 % (a known limitation for
+Side result: DDA overestimates the *off-resonance* absorption of gold by 75–116 % (a known limitation for
 metals). It does not affect the rods (the resonant mode carries 99.8 % of their absorption), but it is why DDA is
 used only as a qualitative check for thin nanoshells (for a 60/10 nm shell the finest feasible lattice, 1.25 nm,
 still differs from Mie by −1…+36 % in absorption and −20…+8 % in extinction at 560–700 nm).
