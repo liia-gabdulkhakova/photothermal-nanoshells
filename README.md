@@ -1,5 +1,7 @@
 # Gold per degree: nanoshells, nanorods and nanospheres for 808 nm photothermal therapy
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24867706.svg)](https://doi.org/10.5281/zenodo.24867706)
+
 *Mie theory, a discrete-dipole solver, Monte Carlo light transport and a bioheat model, all written from scratch and
 validated; used to rank gold nanoparticles by heat per gram of gold, to test them against commercial batches, and to
 reproduce a published in vivo experiment.*
@@ -109,3 +111,8 @@ Clusters* (1995) · Draine & Goodman, ApJ 405, 685 (1993) · Goodman, Draine & F
 Meier & Wokaun, Opt. Lett. 8, 581 (1983) · Wang, Jacques & Zheng, Comput. Methods Programs Biomed. 47, 131 (1995) ·
 Pennes, J. Appl. Physiol. 1, 93 (1948) · Jain et al., J. Phys. Chem. B 110, 7238 (2006) · Hirsch et al., PNAS 100,
 13549 (2003) · Ge, Cahill & Braun, PRL 96, 186101 (2006) · Petrova et al., PCCP 8, 814 (2006) · Fales et al. 2019 (PMC6485005) and 2020 (PMC6977022) · Marino et al., J. Theor. Biol. 254, 178 (2008) · nanoComposix certificates of analysis (lots DAG2471, WTJ0542, JMW2297, JAW0053).
+
+
+## How to cite
+
+Gabdulkhakova L. *Gold per degree: nanoshells vs nanorods vs nanospheres for 808 nm photothermal therapy* (2026). Zenodo. doi:[10.5281/zenodo.24867706](https://doi.org/10.5281/zenodo.24867706)
