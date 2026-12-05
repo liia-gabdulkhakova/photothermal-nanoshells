@@ -51,10 +51,11 @@ absorption fixed by the control animals.
    optically effective**. The two values come from the two batches whose certificates give a mass extinction; the
    third batch (JMW2297) has no such number and gives only the shell thickness. This puts real nanoshells
    (≈ 4.5–5.8 m²/g) at less than half the rods.
-5. **In vivo experiment of Hirsch et al.: compatible with the model within its error.** The control mice (no particles) fix
-   tissue absorption (μa ≈ 0.10 cm⁻¹); with it, the measured 37 °C rise needs ≳ 6×10⁹ nanoshells/mL. Above
-   ~10¹⁰ mL⁻¹ the predicted rise saturates at 35–36 °C, because the loaded tumour shields itself. The measured 37.4 ± 6.6 °C
-   lies at this ceiling, so only a lower bound on the concentration can be given.
+5. **In vivo experiment of Hirsch et al.: the model reaches the mean, not the hottest mice.** The control mice (no
+   particles) fix tissue absorption (μa ≈ 0.10 cm⁻¹); with it, the mean measured rise of 37 °C needs ≳ 6×10⁹ nanoshells/mL.
+   Above ~10¹⁰ mL⁻¹ the predicted rise saturates at 35–36 °C, because the loaded tumour shields itself. The individual
+   mice ranged from 28 to 60 °C (Hirsch et al., Table 1); the two hottest (45 and 60 °C) are beyond what the model can
+   reach, which points to local particle accumulation or tissue parameters outside the calibrated range.
 6. **Uncertainty analysis: rods stay ahead in all 2000 draws.** In 2000 random draws over ten uncertain inputs and the three gold data
    sets, rods beat real nanoshells in every draw (by 2.5×, 90 % range 1.8–4.1×) and ideal nanoshells in 99 % of draws.
    Each gold data set alone gives the same picture (rods/real shells 2.4×, 2.6×, 2.6×). The *dose* depends on the
