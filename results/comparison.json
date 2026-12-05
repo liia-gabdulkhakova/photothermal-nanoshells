@@ -1,83 +1,83 @@
 {
  "shell_opt": {
-  "ideal": 10.361587353033496,
-  "ensemble": 8.573142793308092,
+  "ideal": 10.842763611581397,
+  "ensemble": 8.470785235530197,
   "active_fraction": [
-   0.5711521134626667,
-   0.7419376022695944
+   0.5297666146465361,
+   0.6784633740510088
   ]
  },
  "shell_hirsch": {
-  "ideal": 4.544013983031676,
-  "ensemble": 4.18863141805359
+  "ideal": 4.0296176328196855,
+  "ensemble": 3.6870563269596697
  },
  "rods": {
   "6": {
-   "dda_ideal": 7.537199797800823,
+   "dda_ideal": 11.503673355079549,
    "dda_AR": 4.0,
-   "dda_ensemble_truncated_scan": 6.592567857243485,
-   "gans_ideal": 8.473394440875273,
-   "gans_AR": 5.260000000000002,
-   "gans_ensemble": 7.507614661841355,
-   "dda_ensemble_est": 6.6781255264391985
+   "dda_ensemble_truncated_scan": 8.93948498022391,
+   "gans_ideal": 13.526825748340631,
+   "gans_AR": 5.220000000000002,
+   "gans_ensemble": 10.584379248947178,
+   "dda_ensemble_est": 9.00131662900345
   },
   "8": {
-   "dda_ideal": 9.195509942245957,
+   "dda_ideal": 13.689516095144253,
    "dda_AR": 3.8,
-   "dda_ensemble_truncated_scan": 7.6488236758605606,
-   "gans_ideal": 10.503897399914507,
-   "gans_AR": 5.220000000000002,
-   "gans_ensemble": 8.83790949818413,
-   "dda_ensemble_est": 7.7370409825103215
+   "dda_ensemble_truncated_scan": 10.003396710254234,
+   "gans_ideal": 16.155385943716514,
+   "gans_AR": 5.1800000000000015,
+   "gans_ensemble": 11.824258178789528,
+   "dda_ensemble_est": 10.01946800996342
   },
   "10": {
-   "dda_ideal": 10.675605591773666,
+   "dda_ideal": 15.435341982872512,
    "dda_AR": 3.8,
-   "dda_ensemble_truncated_scan": 8.469724307656644,
-   "gans_ideal": 12.170724185101442,
-   "gans_AR": 5.160000000000002,
-   "gans_ensemble": 9.782164582653346,
-   "dda_ensemble_est": 8.580469767449088
+   "dda_ensemble_truncated_scan": 10.695247143204988,
+   "gans_ideal": 18.034966239263127,
+   "gans_AR": 5.140000000000002,
+   "gans_ensemble": 12.56032644225928,
+   "dda_ensemble_est": 10.749836261446179
   },
   "12": {
-   "dda_ideal": 12.090016094337367,
+   "dda_ideal": 16.88708524215906,
    "dda_AR": 3.8000000000000003,
-   "dda_ensemble_truncated_scan": 9.144628022084099,
-   "gans_ideal": 13.434644448838299,
-   "gans_AR": 5.120000000000002,
-   "gans_ensemble": 10.38402855507845,
-   "dda_ensemble_est": 9.344726079878729
+   "dda_ensemble_truncated_scan": 11.162368239400767,
+   "gans_ideal": 19.16789817549531,
+   "gans_AR": 5.100000000000001,
+   "gans_ensemble": 12.881156961986687,
+   "dda_ensemble_est": 11.34841147647524
   },
   "15": {
-   "dda_ideal": 13.289859336596514,
+   "dda_ideal": 17.69507586352427,
    "dda_AR": 3.8,
-   "dda_ensemble_truncated_scan": 9.356429243920267,
-   "gans_ideal": 14.488670453631855,
-   "gans_AR": 5.060000000000002,
-   "gans_ensemble": 10.707033659902653,
-   "dda_ensemble_est": 9.821120005986575
+   "dda_ensemble_truncated_scan": 11.164844892871816,
+   "gans_ideal": 19.50136523211099,
+   "gans_AR": 5.040000000000002,
+   "gans_ensemble": 12.6779131470014,
+   "dda_ensemble_est": 11.503637425238736
   },
   "20": {
-   "dda_ideal": 13.659205716402843,
+   "dda_ideal": 16.90789419280177,
    "dda_AR": 3.7,
-   "dda_ensemble_truncated_scan": 7.404879799059872,
-   "gans_ideal": 13.963662971829022,
+   "dda_ensemble_truncated_scan": 10.35699376862882,
+   "gans_ideal": 16.992246880098847,
    "gans_AR": 4.920000000000002,
-   "gans_ensemble": 9.946559781703602,
-   "dda_ensemble_est": 9.729689588103303
+   "gans_ensemble": 10.924169576005175,
+   "dda_ensemble_est": 10.869939957831239
   },
   "25": {
-   "dda_ideal": 12.409243713697123,
+   "dda_ideal": 14.255468684344812,
    "dda_AR": 3.5,
-   "dda_ensemble_truncated_scan": 6.814988626526588,
-   "gans_ideal": 11.369451448295537,
+   "dda_ensemble_truncated_scan": 8.70396370920344,
+   "gans_ideal": 12.583125377533309,
    "gans_AR": 4.760000000000002,
-   "gans_ensemble": 8.115529818073798,
-   "dda_ensemble_est": 8.857734943171028
+   "gans_ensemble": 8.335887707475717,
+   "dda_ensemble_est": 9.443757620209757
   }
  },
  "sphere": {
   "diameter_nm": 4.0,
-  "FOM_m2_per_g": 0.21529186643127374
+  "FOM_m2_per_g": 0.17147574648202737
  }
 }
