@@ -17,6 +17,7 @@ import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mie import efficiencies, asymmetry, eps_size
+from mie.gold import leff_shell
 from mie.mc import run, Homogeneous, SphereInTissue
 from mie.heat import solve
 
@@ -29,10 +30,10 @@ N_PH = 150_000
 
 # nanoshell optics at 820 nm
 rc, t = 55.0, 10.0
-q = efficiencies(LAM, rc, rc + t, 1.45 + 0j, np.sqrt(eps_size(LAM, t)), 1.33)
+q = efficiencies(LAM, rc, rc + t, 1.45 + 0j, np.sqrt(eps_size(LAM, leff_shell(rc, rc + t))), 1.33)
 area = np.pi * (rc + t) ** 2 * 1e-14                # cm^2
 sig_abs, sig_sca = q[2] * area, q[1] * area        # cm^2
-g_np = asymmetry(LAM, rc, rc + t, 1.45 + 0j, np.sqrt(eps_size(LAM, t)), 1.33)
+g_np = asymmetry(LAM, rc, rc + t, 1.45 + 0j, np.sqrt(eps_size(LAM, leff_shell(rc, rc + t))), 1.33)
 
 # grids (MC tallies in cm; heat in m)
 mc_r = np.arange(0, 1.5001, 0.025)

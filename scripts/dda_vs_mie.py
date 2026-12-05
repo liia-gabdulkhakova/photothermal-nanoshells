@@ -12,6 +12,7 @@ import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mie import efficiencies, eps_size
+from mie.gold import leff_shell, leff_rod
 from mie.dda import DDA, lattice
 from mie.spheroid import cross_sections as gans, rod_volume
 
@@ -32,7 +33,7 @@ for d, lams in PLAN.items():
         if key in cache:
             continue
         t0 = time.time()
-        eps = np.where(core, 1.45 ** 2 + 0j, eps_size(lam, T))
+        eps = np.where(core, 1.45 ** 2 + 0j, eps_size(lam, leff_shell(RC, RC + T)))
         eps_grid = np.zeros(mask.shape, complex); eps_grid[mask] = eps
         r = DDA(mask, d, lam, eps_grid).solve(pol=2)
         scale = (4 / 3 * np.pi * R ** 3) / (mask.sum() * d ** 3)
@@ -58,7 +59,7 @@ ax[0].set_title("Gold spheres: blue = at plasmon (520 nm),\nred = off resonance 
 
 # (b) nanoshell spectra
 fl = np.arange(520, 860, 2.0)
-ms = np.array([efficiencies(l, RC, RC + T, 1.45 + 0j, np.sqrt(eps_size(l, T)), 1.33) for l in fl]) * np.pi * (RC + T) ** 2
+ms = np.array([efficiencies(l, RC, RC + T, 1.45 + 0j, np.sqrt(eps_size(l, leff_shell(RC, RC + T))), 1.33) for l in fl]) * np.pi * (RC + T) ** 2
 ax[1].plot(fl, ms[:, 2] / 1e3, color="#c0392b", label="Mie, absorption")
 ax[1].plot(fl, ms[:, 0] / 1e3, color="#1f4e79", label="Mie, extinction")
 for d, mk in zip(PLAN, ["^", "s", "D"]):
@@ -73,7 +74,7 @@ ax[1].set_title("Nanoshell 60/10 nm", fontsize=8.5); ax[1].legend(fontsize=6.5)
 c = sorted((x["AR"], x["FOM_avg"]) for x in scan if x["D"] == 15)
 ax[2].plot([a for a, _ in c], [f for _, f in c], "o-", color="#e08000", ms=3, label="DDA, capped cylinder")
 ars = np.arange(3.0, 6.5, 0.02)
-gf = [gans(808, 15, 15 * a, eps_size(808, 7.5))["avg_abs"] * 1e-18 / (19.3e6 * rod_volume(15, 15 * a) * 1e-27) for a in ars]
+gf = [gans(808, 15, 15 * a, eps_size(808, leff_rod(15, 15 * a)))["avg_abs"] * 1e-18 / (19.3e6 * rod_volume(15, 15 * a) * 1e-27) for a in ars]
 ax[2].plot(ars, gf, "--", color="#7f8c8d", label="Gans/MLWA spheroid (same volume)")
 for cc in chk["rod_convergence"]:
     ax[2].plot(3.8, cc["FOM_avg"], "k_", ms=10)
@@ -87,7 +88,7 @@ for d in PLAN:
     for l in PLAN[d]:
         k = f"{d}|{l}"
         if k in cache:
-            m = np.array(efficiencies(l, RC, RC + T, 1.45 + 0j, np.sqrt(eps_size(l, T)), 1.33)) * np.pi * (RC + T) ** 2
+            m = np.array(efficiencies(l, RC, RC + T, 1.45 + 0j, np.sqrt(eps_size(l, leff_shell(RC, RC + T))), 1.33)) * np.pi * (RC + T) ** 2
             res[k] = dict(err_abs=cache[k]["C_abs"] / m[2] - 1, err_ext=cache[k]["C_ext"] / m[0] - 1)
 json.dump(res, open(ROOT / "results/dda_vs_mie.json", "w"), indent=1)
 print({k: (round(v["err_abs"] * 100), round(v["err_ext"] * 100)) for k, v in res.items()})

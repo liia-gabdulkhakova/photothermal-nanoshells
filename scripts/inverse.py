@@ -18,6 +18,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.optimize import brentq, least_squares
 from mie import efficiencies, eps_size
+from mie.gold import leff_shell, leff_sphere
 
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
 RHO = 19.3          # g/cm^3
@@ -36,7 +37,7 @@ GH_W = GH_W / GH_W.sum()
 
 def shell_ext(lam, d_core, t, A=1.0):
     rc = d_core / 2
-    q = efficiencies(lam, rc, rc + t, N_SIO2 + 0j, np.sqrt(eps_size(lam, t, A)), 1.33)
+    q = efficiencies(lam, rc, rc + t, N_SIO2 + 0j, np.sqrt(eps_size(lam, leff_shell(rc, rc + t), A)), 1.33)
     sig = q[0] * np.pi * ((rc + t) * 1e-7) ** 2                     # cm^2
     m = RHO * 4 / 3 * np.pi * (((rc + t) * 1e-7) ** 3 - (rc * 1e-7) ** 3)
     return sig, m
@@ -74,7 +75,7 @@ lams = np.arange(480, 600, 1.0)
 S = np.zeros(len(lams)); M = 0
 for x, w in zip(GH_X, GH_W):
     d = SPHERE["d"] * (1 + SPHERE["cv"] * x)
-    m_ = np.sqrt(eps_size(lams, d / 2))
+    m_ = np.sqrt(eps_size(lams, leff_sphere(d / 2)))
     s = np.array([efficiencies(l, 0, d / 2, mm, mm, 1.33)[0] for l, mm in zip(lams, m_)]) * np.pi * (d / 2 * 1e-7) ** 2
     S += w * s; M += w * RHO * 4 / 3 * np.pi * (d / 2 * 1e-7) ** 3
 lp, km = peak(lams, S / M)

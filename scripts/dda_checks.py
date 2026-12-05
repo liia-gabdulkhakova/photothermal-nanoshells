@@ -17,7 +17,7 @@ for D, d in [(20, 1.0), (20, 0.67), (40, 1.25)]:
     mask = lattice(lambda X, Y, Z: X ** 2 + Y ** 2 + Z ** 2 <= (D / 2) ** 2, (D / 2,) * 3, d)[0]
     r_eq = (3 * mask.sum() * d ** 3 / (4 * np.pi)) ** (1 / 3)
     for lam in (520.0, 808.0):
-        eps = eps_size(lam, D / 2)
+        eps = eps_size(lam, D / 2 * 4 / 3)  # 4V/S of a sphere
         s = DDA(mask, d, lam, eps).solve(pol=2)
         q = np.array(efficiencies(lam, 0.0, r_eq, np.sqrt(eps), np.sqrt(eps), 1.33)) * np.pi * r_eq ** 2
         rec = dict(D=D, d=d, lam=lam, N=int(mask.sum()), dda_abs=s["abs"], mie_abs=q[2], dda_ext=s["ext"], mie_ext=q[0],

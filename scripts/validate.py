@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import numpy as np
 from mie import sphere, efficiencies, spectrum, eps_size
+from mie.gold import leff_shell, leff_sphere
 
 out = {}
 q = sphere(632.8, 525.0, 1.55 + 0j, 1.0)
@@ -29,9 +30,9 @@ out["large_sphere_Qext_x200"] = sphere(500, 200 * 500 / (2 * np.pi), 1.33 + 0j, 
 
 lams = np.arange(400, 1101, 1.0)
 for d in (20, 40, 80):
-    s = spectrum(lams, 0, d / 2, 0, lambda l: eps_size(l, d / 2))
+    s = spectrum(lams, 0, d / 2, 0, lambda l: eps_size(l, leff_sphere(d / 2)))
     out[f"Au_sphere_{d}nm_peak_nm"] = float(lams[np.argmax(s[:, 0])])
-s = spectrum(lams, 55, 65, 2.04, lambda l: eps_size(l, 10))
+s = spectrum(lams, 55, 65, 2.04, lambda l: eps_size(l, leff_shell(55, 65)))
 out["Hirsch_shell_55_10_peak_nm"] = (float(lams[np.argmax(s[:, 2])]), 820)
 
 (ROOT / "results").mkdir(exist_ok=True)

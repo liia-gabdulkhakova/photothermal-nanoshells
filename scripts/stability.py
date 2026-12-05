@@ -4,13 +4,16 @@ measured damage thresholds?
 Model: the particle is a lumped heat capacity (gold + silica core) that absorbs sigma_abs * F * g(t) (Gaussian pulse,
 5 ns FWHM) and loses heat through an interface conductance G (Au-water, ~1e8 W/m^2/K; Ge, Cahill & Braun,
 PRL 96, 186101 (2006)) into water, solved as 1-D radial conduction (finite volumes, implicit). A rod is replaced by
-a sphere with the same surface area (heat exchange) and its own heat capacity.
+a sphere with the same surface area (heat exchange) and its own heat capacity; its absorption is the Gans
+spheroid at the mapped aspect ratio 1 + 1.46 (AR - 1) (peak near 800 nm, like the real rods). The latent heat of
+fusion and the temperature dependence of the optical constants are not in the dynamic model; melting thresholds
+are reported as onset and as a lower bound for full melting.
 
 Experiments used for comparison (5 ns OPO pulses, particles in water):
   * gold nanorods 58 x 16 nm, 800 nm: plasmon loss 10 % / 50 % at 13.8 / 23 mJ/cm^2 (Fales et al.,
-    J. Biomed. Opt. 24, 2019, PMC6485005);
+    Biomed. Opt. Express 10, 1919 (2019), PMC6485005);
   * silica-gold nanoshells, 154 nm, 800 nm: vapour bubbles at 40 +/- 7 mJ/cm^2; PEG nanorods 800 nm: 750 mJ/cm^2
-    (Fales et al. 2020, PMC6977022);
+    (Fales et al., J. Biomed. Opt. 24, 065003 (2019), PMC6977022);
   * skin MPE at 800 nm, 10 Hz: 31.7 mJ/cm^2 per pulse.
 Continuous light (therapy, ~1 W/cm^2) is checked too: steady particle overheating = sigma_abs I / (4 pi k R).
 """
@@ -22,6 +25,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.linalg import solve_banded
 from mie import efficiencies, eps_size
+from mie.gold import leff_shell, leff_rod, leff_sphere
 from mie.spheroid import cross_sections as gans, rod_volume
 
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
@@ -73,15 +77,26 @@ def pulse_peak(sigma_abs_m2, heat_cap, R_eff, F_mJcm2, G=1.0e8, n=240, tmax=60e-
 
 def shell_particle(dc, t, lam=800.0):
     rc, ro = dc / 2, dc / 2 + t
-    q = efficiencies(lam, rc, ro, 1.45 + 0j, np.sqrt(eps_size(lam, t)), 1.33)
+    q = efficiencies(lam, rc, ro, 1.45 + 0j, np.sqrt(eps_size(lam, leff_shell(rc, ro))), 1.33)
     sig = q[2] * np.pi * ro ** 2 * 1e-18
     v_au = 4 / 3 * np.pi * (ro ** 3 - rc ** 3) * 1e-27
     v_si = 4 / 3 * np.pi * rc ** 3 * 1e-27
     return sig, v_au * RHO_AU * C_AU + v_si * RHO_SI * C_SI, ro * 1e-9, v_au * RHO_AU * 1e3
 
 
+AR_MAP = 1.46   # Gans spheroid aspect ratio 1 + 1.46 (AR - 1) matches the DDA peak of a capped cylinder
+
+
+def rod_gans_abs(lam, D, L):
+    """Orientation-averaged absorption of a capped-cylinder rod: Gans spheroid at the mapped aspect ratio,
+    rescaled to the true rod volume."""
+    Lm = D * (1 + AR_MAP * (L / D - 1))
+    s = gans(lam, D, Lm, eps_size(lam, leff_rod(D, L)))["avg_abs"]
+    return s * rod_volume(D, L) / rod_volume(D, Lm)
+
+
 def rod_particle(D, L, lam):
-    s = gans(lam, D, L, eps_size(lam, D / 2))
+    s = {"avg_abs": rod_gans_abs(lam, D, L)}
     V = rod_volume(D, L) * 1e-27
     S = (np.pi * D * (L - D) + np.pi * D ** 2) * 1e-18
     return s["avg_abs"] * 1e-18, V * RHO_AU * C_AU, np.sqrt(S / (4 * np.pi)), V * RHO_AU * 1e3
@@ -92,7 +107,7 @@ comp = json.load(open(ROOT / "results/comparison.json"))
 ratio = comp["rods"]["15"]["dda_ideal"] / comp["rods"]["15"]["gans_ideal"]
 lams = np.arange(650, 1100, 2.0)
 D, L = 16.0, 58.0
-peak_lam = lams[np.argmax([gans(l, D, L, eps_size(l, D / 2))["par_abs"] for l in lams])]
+peak_lam = lams[np.argmax([rod_gans_abs(l, D, L) for l in lams])]
 particles = {
     "nanorod 58×16 nm (Fales 2019)": rod_particle(D, L, peak_lam),
     "nanoshell 120/11.9 nm (commercial, optical shell)": shell_particle(119.7, 11.9),
@@ -102,6 +117,8 @@ sig, cap, R, m = particles["nanorod 58×16 nm (Fales 2019)"]
 particles["nanorod 58×16 nm (Fales 2019)"] = (sig * ratio, cap, R, m)
 
 F = np.array([1, 2, 5, 10, 14, 20, 31.7, 40, 60, 100])
+L_FUS = 63.7e3        # J/kg, latent heat of fusion of gold
+T_MELT = 1064.0       # C
 out = {"rod_gans_peak_nm": float(peak_lam), "particles": {}}
 for name, (sig, cap, R, m) in particles.items():
     tp, tw = zip(*[pulse_peak(sig, cap, R, f) for f in F])
@@ -124,6 +141,17 @@ out["check"] = {
 # G sensitivity for the rod check
 out["check"]["rod_T_at_13.8_G_5e7_2e8"] = [20 + pulse_peak(rod["sigma_abs_m2"], rod["heat_capacity_J_K"], rod["R_eff_m"], 13.8, G=g)[0]
                                            for g in (5e7, 2e8)]
+# melting thresholds: onset (particle reaches the melting point) and full melting (latent heat added on top,
+# ignoring heat losses during melting -> a lower bound); also for 3x weaker heating, the factor by which this
+# model overestimates the nanoshell bubble threshold
+Ff = np.geomspace(1, 300, 60)
+out["melting"] = {}
+for name, (sig, cap, R, m) in particles.items():
+    tp = np.array([pulse_peak(sig, cap, R, f)[0] for f in Ff])
+    f_on = float(np.interp(T_MELT - 20, tp, Ff))
+    f_full = f_on + L_FUS * (m * 1e-3) / sig / 10.0          # J/m^2 -> mJ/cm^2
+    out["melting"][name] = dict(F_onset=f_on, F_full_lower_bound=f_full, F_onset_if_heating_3x_weaker=3 * f_on)
+    print(name, "melt onset %.1f, full %.1f mJ/cm2" % (f_on, f_full), flush=True)
 json.dump(out, open(ROOT / "results/stability.json", "w"), indent=1, default=float)
 print(json.dumps(out["check"], indent=1))
 

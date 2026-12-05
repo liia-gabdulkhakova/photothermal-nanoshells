@@ -13,6 +13,7 @@ import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mie import efficiencies, spectrum, eps_size
+from mie.gold import leff_shell, leff_sphere
 
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
 EPS_SIO2 = 1.45 ** 2
@@ -23,12 +24,12 @@ WINDOW = (650, 900)
 
 
 def shell_sigma(lam, rc, t, A=1.0):
-    q = efficiencies(lam, rc, rc + t, np.sqrt(EPS_SIO2 + 0j), np.sqrt(eps_size(lam, t, A)), N_MED)
+    q = efficiencies(lam, rc, rc + t, np.sqrt(EPS_SIO2 + 0j), np.sqrt(eps_size(lam, leff_shell(rc, rc + t), A)), N_MED)
     return np.array(q) * np.pi * (rc + t) ** 2 * 1e-18          # m^2 (ext, sca, abs)
 
 
 def sphere_sigma(lam, r, A=1.0):
-    m = np.sqrt(eps_size(lam, r, A))
+    m = np.sqrt(eps_size(lam, leff_sphere(r), A))
     q = efficiencies(lam, 0.0, r, m, m, N_MED)
     return np.array(q) * np.pi * r ** 2 * 1e-18
 

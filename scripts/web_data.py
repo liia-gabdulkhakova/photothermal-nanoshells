@@ -4,9 +4,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import numpy as np
 from mie import efficiencies, eps_size
+from mie.gold import leff_shell, leff_sphere
 
 RHO = 19.3e6
-lams = np.arange(500, 1101, 10.0)
+lams = np.arange(500, 1101, 5.0)
 cores = np.arange(60, 201, 5.0)
 shells = np.arange(4, 31, 1.0)
 spheres = np.arange(10, 151, 5.0)
@@ -15,14 +16,14 @@ for dc in cores:
     for t in shells:
         rc, ro = dc / 2, dc / 2 + t
         m = RHO * 4 / 3 * np.pi * (ro ** 3 - rc ** 3) * 1e-27
-        q = np.array([efficiencies(l, rc, ro, 1.45 + 0j, np.sqrt(eps_size(l, t)), 1.33) for l in lams])
+        q = np.array([efficiencies(l, rc, ro, 1.45 + 0j, np.sqrt(eps_size(l, leff_shell(rc, ro))), 1.33) for l in lams])
         s = q * np.pi * ro ** 2 * 1e-18 / m
         abs_s.append(np.round(s[:, 2], 3).tolist()); sca_s.append(np.round(s[:, 1], 3).tolist())
 abs_p, sca_p = [], []
 for d in spheres:
     r = d / 2
     m = RHO * 4 / 3 * np.pi * r ** 3 * 1e-27
-    q = np.array([efficiencies(l, 0, r, np.sqrt(eps_size(l, r)), np.sqrt(eps_size(l, r)), 1.33) for l in lams])
+    q = np.array([efficiencies(l, 0, r, np.sqrt(eps_size(l, leff_sphere(r))), np.sqrt(eps_size(l, leff_sphere(r))), 1.33) for l in lams])
     s = q * np.pi * r ** 2 * 1e-18 / m
     abs_p.append(np.round(s[:, 2], 4).tolist()); sca_p.append(np.round(s[:, 1], 4).tolist())
 jc = np.loadtxt(ROOT / "data/au_johnson_christy.csv", delimiter=",", skiprows=1)

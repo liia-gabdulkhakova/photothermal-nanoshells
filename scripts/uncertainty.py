@@ -9,13 +9,16 @@ Inputs (uniform unless noted):
   A           surface-scattering parameter                     0 .. 2
   shell_cv    nanoshell core-diameter spread (CV)              0.04 .. 0.10
   shell_sd    nanoshell shell-thickness spread, nm              0.5 .. 1.5
-  active      optically active gold fraction of real shells     0.57 .. 0.74   (inverse problem)
+  active      optically active gold fraction of real shells     from inverse problem (comparison.json)
   rod_cv      nanorod aspect-ratio spread (CV)                  0.05 .. 0.15
   rod_err     DDA lattice / model error of the rod optimum      -5 % .. +5 %  (convergence + Gans difference)
   kappa       tissue thermal conductivity, W/m/K               0.45 .. 0.60
   perf        perfusion, 1/s                                   log-uniform 3e-4 .. 3e-3
   mu_eff      effective attenuation at 808 nm, 1/cm            1.5 .. 3.0
   a_t         tumour radius, mm                                 3 .. 7
+  gold data   bulk optical constants: Johnson & Christy 1972, Olmon et al. 2012 (evaporated),
+              McPeak et al. 2015, one third of the draws each (categorical; reported per data set,
+              not in the PRCC)
 """
 import sys, pathlib, json, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -25,6 +28,8 @@ from scipy.stats import rankdata
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mie import efficiencies, eps_size
+from mie import gold
+from mie.gold import leff_shell, leff_rod
 from mie.spheroid import cross_sections as gans, rod_volume
 
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
@@ -37,7 +42,7 @@ rod15 = comp["rods"]["15"]
 DDA_OVER_GANS = rod15["dda_ideal"] / rod15["gans_ideal"]          # anchors the Gans model to the DDA optimum
 GANS_AR = rod15["gans_AR"]
 
-RANGES = {"A": (0, 2), "shell_cv": (0.04, 0.10), "shell_sd": (0.5, 1.5), "active": (0.57, 0.74),
+RANGES = {"A": (0, 2), "shell_cv": (0.04, 0.10), "shell_sd": (0.5, 1.5), "active": tuple(comp["shell_opt"]["active_fraction"]),
           "rod_cv": (0.05, 0.15), "rod_err": (-0.05, 0.05), "kappa": (0.45, 0.60),
           "log10_perf": (np.log10(3e-4), np.log10(3e-3)), "mu_eff": (1.5, 3.0), "a_t_mm": (3, 7)}
 
@@ -48,7 +53,7 @@ def shell_fom(dc, t, A, cv, sd):
         for y, wy in zip(GX, GW):
             rc = dc * (1 + cv * x) / 2
             tt = max(t + sd * y, 3.0)
-            q = efficiencies(LAM, rc, rc + tt, 1.45 + 0j, np.sqrt(eps_size(LAM, tt, A)), 1.33)
+            q = efficiencies(LAM, rc, rc + tt, 1.45 + 0j, np.sqrt(eps_size(LAM, leff_shell(rc, rc + tt), A)), 1.33)
             S += wx * wy * q[2] * np.pi * (rc + tt) ** 2
             M += wx * wy * RHO * 4 / 3 * np.pi * ((rc + tt) ** 3 - rc ** 3) * 1e-27
     return S * 1e-18 / M
@@ -58,7 +63,7 @@ def rod_fom(D, AR0, A, cv):
     S = M = 0.0
     for x, w in zip(GX, GW):
         AR = AR0 * (1 + cv * x)
-        S += w * gans(LAM, D, D * AR, eps_size(LAM, D / 2, A))["avg_abs"]
+        S += w * gans(LAM, D, D * AR, eps_size(LAM, leff_rod(D, D * AR), A))["avg_abs"]
         M += w * RHO * rod_volume(D, D * AR) * 1e-27
     return S * 1e-18 / M * DDA_OVER_GANS
 
@@ -77,7 +82,10 @@ X = {k: rng.uniform(lo, hi, N) for k, (lo, hi) in RANGES.items()}
 out = {k: np.zeros(N) for k in ["fom_shell", "fom_shell_real", "fom_hirsch", "fom_rod",
                                 "dose_shell", "dose_shell_real", "dose_hirsch", "dose_rod", "ratio_rod_shell_real"]}
 t0 = time.time()
+DATASETS = list(gold.DATASETS)
+au_idx = rng.integers(0, len(DATASETS), N)
 for i in range(N):
+    gold.use_dataset(DATASETS[au_idx[i]])
     A = X["A"][i]
     fs = shell_fom(90, 7, A, X["shell_cv"][i], X["shell_sd"][i])
     fh = shell_fom(110, 10, A, X["shell_cv"][i], X["shell_sd"][i])
@@ -110,6 +118,12 @@ for k, v in out.items():
 summary["P_rod_better_than_ideal_shell"] = float(np.mean(out["fom_rod"] > out["fom_shell"]))
 summary["P_rod_better_than_real_shell"] = float(np.mean(out["ratio_rod_shell_real"] > 1))
 summary["P_optimum_shell_better_than_hirsch"] = float(np.mean(out["fom_shell"] > out["fom_hirsch"]))
+summary["by_gold_data"] = {d: {k: float(np.median(out[k][au_idx == j])) for k in
+                               ["fom_rod", "fom_shell", "fom_shell_real", "ratio_rod_shell_real"]} |
+                              {"P_rod_better_than_real_shell": float(np.mean(out["ratio_rod_shell_real"][au_idx == j] > 1)),
+                               "n": int(np.sum(au_idx == j))}
+                           for j, d in enumerate(DATASETS)}
+gold.use_dataset("johnson_christy")
 sens = {y: dict(zip(RANGES, prcc(Xm, out[y]))) for y in ["dose_shell", "dose_rod", "ratio_rod_shell_real"]}
 json.dump(dict(N=N, ranges={k: list(v) for k, v in RANGES.items()}, summary=summary, prcc=sens),
           open(ROOT / "results/uncertainty.json", "w"), indent=1)

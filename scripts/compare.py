@@ -14,6 +14,7 @@ import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mie import efficiencies, eps_size
+from mie.gold import leff_shell, leff_rod
 from mie.spheroid import cross_sections as gans, rod_volume
 
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
@@ -27,7 +28,7 @@ GW = GW / GW.sum()
 
 def shell_fom(dc, t):
     rc = dc / 2
-    q = efficiencies(LAM, rc, rc + t, 1.45 + 0j, np.sqrt(eps_size(LAM, t)), 1.33)
+    q = efficiencies(LAM, rc, rc + t, 1.45 + 0j, np.sqrt(eps_size(LAM, leff_shell(rc, rc + t))), 1.33)
     m = RHO * 4 / 3 * np.pi * ((rc + t) ** 3 - rc ** 3) * 1e-27
     return q[2] * np.pi * (rc + t) ** 2 * 1e-18, m
 
@@ -42,7 +43,7 @@ def shell_ensemble(dc, t, cv=0.07, st=1.0):
 
 
 def gans_fom(D, AR):
-    s = gans(LAM, D, D * AR, eps_size(LAM, D / 2))
+    s = gans(LAM, D, D * AR, eps_size(LAM, leff_rod(D, D * AR)))
     return s["avg_abs"] * 1e-18 / (RHO * rod_volume(D, D * AR) * 1e-27)
 
 
@@ -51,7 +52,7 @@ def gans_ensemble(D, AR0, cv=0.10):
     for x, w in zip(GX, GW):
         AR = AR0 * (1 + cv * x)
         V = rod_volume(D, D * AR)
-        S += w * gans(LAM, D, D * AR, eps_size(LAM, D / 2))["avg_abs"]; M += w * V
+        S += w * gans(LAM, D, D * AR, eps_size(LAM, leff_rod(D, D * AR)))["avg_abs"]; M += w * V
     return S * 1e-18 / (RHO * M * 1e-27)
 
 

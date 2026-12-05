@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 from mie.dda import DDA, lattice
 from mie import eps_size
+from mie.gold import leff_rod
 
 RHO_AU = 19.3e6
 LASER = 808.0
@@ -26,7 +27,7 @@ def rod_mask(D, L, d):
 def rod_sigma(D, L, lam, d=None):
     d = d or (1.0 if D <= 15 else 1.25)
     m = rod_mask(D, L, d)
-    s = DDA(m, d, lam, eps_size(lam, D / 2))
+    s = DDA(m, d, lam, eps_size(lam, leff_rod(D, L)))
     par, perp = s.solve(pol=2), s.solve(pol=1)
     vol = m.sum() * d ** 3                         # nm^3, as discretised
     return dict(par_abs=par["abs"], perp_abs=perp["abs"], par_ext=par["ext"], perp_ext=perp["ext"],
