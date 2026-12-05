@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gold per degree</title>
+<title>Gold nanoshells vs nanorods per gram of gold at 808 nm</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -111,12 +111,12 @@ input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--las
   <div class="sl"><label for="pf">Perfusion <output id="o-pf"></output></label><input id="pf" type="range" min="-3.5" max="-2.5" step="0.05" value="-3"></div>
   <div class="sl"><label for="F">Pulse fluence (5 ns) <output id="o-F"></output></label><input id="F" type="range" min="1" max="60" step="1" value="20"></div>
   <p id="pulse" style="margin:6px 0 0"></p>
-  <p class="note">Dose: steady Pennes bioheat solution for a uniformly loaded spherical tumour, light averaged over its depth. Pulse: the particle's heat capacity plus conduction into water through an Au–water interface conductance of 10⁸ W/m²K; it reproduces the measured reshaping onset of rods. Skin limit for 5 ns pulses at 800 nm: 31.7 mJ/cm².</p>
+  <p class="note">Dose: steady Pennes bioheat solution for a uniformly loaded spherical tumour, light averaged over its depth. Pulse: the particle's heat capacity plus conduction into water through an Au–water interface conductance of 10⁸ W/m²K (melting needs the latent heat on top). Within the uncertainty of that conductance it is consistent with the measured damage thresholds of rods. Skin limit for 5 ns pulses at 800 nm: 31.7 mJ/cm².</p>
  </div>
 </div></section>
 
 <footer class="band"><div class="wrap note" style="font-size:14px">
-Shells and spheres: exact Mie theory, precomputed (Johnson &amp; Christy gold with surface damping, silica n = 1.45, water n = 1.33). Rods: Gans spheroid with dynamic depolarisation, scaled to the discrete-dipole result for 15×57 nm rods, randomly oriented. Code, validation and preprint: <a href="https://github.com/liia-gabdulkhakova/photothermal-nanoshells">github.com/liia-gabdulkhakova/photothermal-nanoshells</a> · Liia Gabdulkhakova, 2026.
+Shells and spheres: exact Mie theory, precomputed (Johnson &amp; Christy gold with surface damping, silica n = 1.45, water n = 1.33). Rods: Gans spheroid with dynamic depolarisation, scaled to the discrete-dipole result for 15×57 nm rods, randomly oriented. Code and validation: <a href="https://github.com/liia-gabdulkhakova/photothermal-nanoshells">github.com/liia-gabdulkhakova/photothermal-nanoshells</a> · preprint: <a href="https://github.com/liia-gabdulkhakova/photothermal-nanoshells/blob/main/paper/main.pdf">paper/main.pdf</a> · Liia Gabdulkhakova, 2026.
 </div></footer>
 
 <script>
@@ -140,7 +140,8 @@ function rod(lam,d,ar){ // per gram of gold (m^2/g), random orientation, and the
   const vol=(dd,LL)=>Math.PI*(dd/2)**2*(LL-dd)+4/3*Math.PI*(dd/2)**3, Vr=vol(d,d*ar);
   const ai=1+1.46*(ar-1), L=d*ai, V=vol(d,L), a=L/2, b=Math.sqrt(3*V/(4*Math.PI*a));
   const e=Math.sqrt(Math.max(1-(b/a)**2,1e-9)), Lz=e<1e-3?1/3:(1-e*e)/(e*e)*(Math.log((1+e)/(1-e))/(2*e)-1), Lx=(1-Lz)/2;
-  const eps=epsAu(lam,d/2), em=NM*NM, k=2*Math.PI*NM/lam; let A=0,S=0;
+  const R=d/2, Lr=d*ar, Leff=4*(Math.PI*R*R*(Lr-2*R)+4/3*Math.PI*R**3)/(2*Math.PI*R*(Lr-2*R)+4*Math.PI*R*R); // 4V/S
+  const eps=epsAu(lam,Leff), em=NM*NM, k=2*Math.PI*NM/lam; let A=0,S=0;
   for(const [Li,aa,w] of [[Lz,a,1/3],[Lx,b,2/3]]){
     let al=mul(C(V/(4*Math.PI)),div(sub(eps,C(em)),add(C(em),mul(C(Li),sub(eps,C(em))))));
     al=div(al,sub(sub(C(1),mul(C(k*k/aa),al)),mul(C(0,2/3*k**3),al)));
