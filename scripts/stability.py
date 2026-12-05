@@ -6,8 +6,8 @@ Model: the particle is a lumped heat capacity (gold + silica core) that absorbs 
 PRL 96, 186101 (2006)) into water, solved as 1-D radial conduction (finite volumes, implicit). A rod is replaced by
 a sphere with the same surface area (heat exchange) and its own heat capacity; its absorption is the Gans
 spheroid at the mapped aspect ratio 1 + 1.46 (AR - 1) (peak near 800 nm, like the real rods). The latent heat of
-fusion and the temperature dependence of the optical constants are not in the dynamic model; melting thresholds
-are reported as onset and as a lower bound for full melting.
+fusion is not in the time-dependent model; it is added afterwards to turn the melting-onset fluence into a lower
+bound for full melting. The temperature dependence of the optical constants is ignored.
 
 Experiments used for comparison (5 ns OPO pulses, particles in water):
   * gold nanorods 58 x 16 nm, 800 nm: plasmon loss 10 % / 50 % at 13.8 / 23 mJ/cm^2 (Fales et al.,
